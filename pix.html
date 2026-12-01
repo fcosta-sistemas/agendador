@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pagar com Pix</title>
+<style>
+:root{--fundo:#15100D;--destaque:#D9A84E;--texto:#F3EADC;--cartao:#211a16;--linha:#3a2f28;--suave:#b5a898;--sobre-destaque:#111}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:18px}
+main{max-width:520px;margin:0 auto;padding:24px 16px 40px;text-align:center}
+img.logo{width:110px;height:110px;object-fit:contain;margin:0 auto 10px;display:block;border-radius:18px}
+h1{margin:0 0 4px;font-size:1.5rem}
+.valor{font-size:2.6rem;font-weight:800;color:var(--destaque);margin:18px 0 4px}
+.desc{color:var(--suave);margin-bottom:22px}
+button{display:block;width:100%;border:0;border-radius:18px;padding:20px;font-size:1.3rem;font-weight:800;cursor:pointer;margin:0 0 12px;font-family:inherit}
+.b1{background:#1E9E5A;color:#fff}.b2{background:var(--cartao);color:var(--texto);border:2px solid var(--linha)}
+.cod{word-break:break-all;background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:12px;font-size:.8rem;color:var(--suave);text-align:left;user-select:all}
+ol{text-align:left;line-height:1.8;color:var(--suave)}
+</style>
+</head>
+<body>
+<main id="app"><p>Carregando…</p></main>
+<script src="comum.js"></script>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), slug = (q.get("n") || "").toLowerCase();
+  const valor = Math.max(0, Number(String(q.get("v") || "0").replace(",", "."))) || 0, desc = (q.get("d") || "").slice(0, 120);
+  let d = null; try{ d = await rpc("fs_publico", {p_slug: slug}); }catch(e){}
+  const c = d && d.config || {};
+  if(!c.pix_chave){ $("app").innerHTML = "<p>Pix não configurado. Fale com a loja.</p>"; return; }
+  aplicarTema(c); document.title = "Pix · " + (c.nome || "");
+  const codigo = codigoPix(c.pix_chave, c.pix_nome || c.nome, c.pix_cidade, valor);
+  $("app").innerHTML = `${c.logo ? `<img class="logo" src="${c.logo}" alt="">` : ""}<h1>${esc(c.nome || d.nome)}</h1>
+    <div class="valor">${valor > 0 ? brl(valor) : "Valor a combinar"}</div><div class="desc">${esc(desc)}</div>
+    <button class="b1" id="copiar">📋 COPIAR PIX</button>
+    <ol><li>Toque em <b>COPIAR PIX</b>.</li><li>Abra o app do seu banco e entre em <b>Pix</b>.</li><li>Escolha <b>Pix copia e cola</b> e cole.</li></ol>
+    <button class="b2" id="copiarChave">Copiar só a chave</button>
+    <p style="color:var(--suave)">Chave: <b>${esc(c.pix_chave)}</b></p>
+    <div class="cod">${esc(codigo)}</div>`;
+  const copia = async (txt, btn, ok) => { const antes = btn.textContent; btn.textContent = await copiarTexto(txt) ? ok : "Segure o dedo no código para copiar"; setTimeout(() => btn.textContent = antes, 3500); };
+  $("copiar").onclick = e => copia(codigo, e.currentTarget, "✅ COPIADO! Agora cole no banco");
+  $("copiarChave").onclick = e => copia(c.pix_chave, e.currentTarget, "✅ Chave copiada");
+})();
+</script>
+</body>
+</html>
