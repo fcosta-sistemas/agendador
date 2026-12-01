@@ -64,7 +64,9 @@ const PALETAS = [
   {nome: "Preto e vermelho", fundo: "#0E0E10", destaque: "#E23B3B", texto: "#F2F2F2"},
   {nome: "Roxo",             fundo: "#1A1326", destaque: "#9B6BFF", texto: "#EFE9FF"},
   {nome: "Laranja",          fundo: "#FFF8F0", destaque: "#EA6A12", texto: "#2E1E10"},
-  {nome: "Azul escuro",      fundo: "#0D1726", destaque: "#38BDF8", texto: "#E8F1FA"}
+  {nome: "Azul escuro",      fundo: "#0D1726", destaque: "#38BDF8", texto: "#E8F1FA"},
+  {nome: "Rosé e nude",      fundo: "#FBF6F3", destaque: "#B5706B", texto: "#4A3A38"},
+  {nome: "Preto e rosé",     fundo: "#1A1214", destaque: "#E3A9A2", texto: "#F6ECE9"}
 ];
 function hexRgb(h){ h = String(h || "").replace("#", ""); if(h.length === 3) h = h.split("").map(c => c + c).join(""); const n = parseInt(h, 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 function rgbHex(r){ return "#" + r.map(x => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, "0")).join(""); }
@@ -81,6 +83,12 @@ function aplicarTema(cfg){
   r.setProperty("--fundo", c.fundo); r.setProperty("--destaque", c.destaque); r.setProperty("--texto", c.texto);
   r.setProperty("--cartao", c.cartao); r.setProperty("--linha", c.linha); r.setProperty("--suave", c.suave);
   r.setProperty("--sobre-destaque", c.sobreDestaque);
+  /* tons extras para o brilho dos botões e das bordas (feitos com as 3 cores escolhidas) */
+  r.setProperty("--destaque-claro", misturar(c.destaque, "#FFFFFF", .32)); r.setProperty("--destaque-escuro", misturar(c.destaque, "#000000", .28));
+  r.setProperty("--destaque-suave", misturar(c.fundo, c.destaque, .14)); r.setProperty("--fundo-2", misturar(c.fundo, c.texto, .04));
+  r.setProperty("--claro", claro(c.fundo) ? "1" : "0");
+  document.documentElement.dataset.fonte = (cfg && cfg.fonte) || "forte";
+  document.documentElement.dataset.fundo = claro(c.fundo) ? "claro" : "escuro";
   let m = document.querySelector('meta[name="theme-color"]');
   if(!m){ m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
   m.content = c.fundo;
@@ -220,31 +228,42 @@ if(ehDemo() && !(demoPrazo() > Date.now())){
   const hj = hojeIso(), ont = somaDias(hj, -1), amanha = somaDias(hj, 1);
   const uid = () => "d" + Math.random().toString(36).slice(2, 10);
   const inicial = () => ({
-    config: {nome: "Studio Exemplo", nome_curto: "Studio", slogan: "Assim fica o site do seu negócio",
-      botao_texto: "Agende seu horário", sobre: "Este é um site de exemplo da FCOSTA Sistemas & Apps. Mude nome, cores, serviços e fotos pelo painel.",
-      whatsapp: FS.zapFcosta, endereco: "Itaim Paulista, São Paulo - SP", instagram: "", assinatura: "Studio Exemplo",
-      cores: {fundo: "#FBF6F3", destaque: "#B5706B", texto: "#4A3A38"},
-      servicos: [{cat:"Sobrancelhas",nome:"Design de sobrancelhas",desc:"No formato do rosto",preco:35,min:30,ativo:true},
-        {cat:"Sobrancelhas",nome:"Design com henna",desc:"Preenche as falhas",preco:45,min:45,ativo:true},
-        {cat:"Micropigmentação",nome:"Micropigmentação fio a fio",desc:"Efeito natural",preco:350,min:120,ativo:true},
-        {cat:"Cílios",nome:"Lash lifting",desc:"Curvatura natural",preco:120,min:60,ativo:true},
-        {cat:"Cabelo",nome:"Corte",desc:"Lavagem e finalização",preco:60,min:60,ativo:true}]},
+    config: {nome: "Studio Bella Beleza", nome_curto: "Studio Bella", slogan: "Sobrancelhas, cílios, unhas e cabelo. Atendimento com hora marcada, sem fila.",
+      botao_texto: "Agendar pelo WhatsApp", fonte: "forte",
+      sobre: "Somos um estúdio de beleza no Itaim Paulista.\nCada atendimento é feito com calma, material descartável e produtos de qualidade.\n\n(Este é um site de exemplo: nome, cores, fotos, serviços e preços mudam pelo painel.)",
+      whatsapp: FS.zapFcosta, endereco: "Itaim Paulista, São Paulo - SP", instagram: "", assinatura: "Studio Bella",
+      cores: {fundo: "#15100D", destaque: "#D9A84E", texto: "#F3EADC"},
+      capa: "https://images.unsplash.com/photo-1773904215697-e6c21fc27ac2?auto=format&fit=crop&w=1600&q=70",
+      avisos: [{texto: "Dezembro com horários extras aos domingos. Garanta o seu!", data: hj}, {texto: "Novo: lash lifting com hidratação inclusa.", data: ont}],
+      horario: {intervalo: 30, dias: {0:{aberto:false,abre:"09:00",fecha:"13:00"},1:{aberto:true,abre:"09:00",fecha:"19:00"},2:{aberto:true,abre:"09:00",fecha:"19:00"},
+        3:{aberto:true,abre:"09:00",fecha:"19:00"},4:{aberto:true,abre:"09:00",fecha:"20:00"},5:{aberto:true,abre:"09:00",fecha:"20:00"},6:{aberto:true,abre:"08:00",fecha:"17:00"}}},
+      servicos: [{cat:"Sobrancelhas",nome:"Design de sobrancelhas",desc:"Desenho no formato do rosto",preco:35,min:30,ativo:true},
+        {cat:"Sobrancelhas",nome:"Design com henna",desc:"Preenche as falhas por até 15 dias",preco:45,min:45,ativo:true},
+        {cat:"Sobrancelhas",nome:"Micropigmentação fio a fio",desc:"Efeito natural, dura de 1 a 2 anos",preco:350,min:120,ativo:true},
+        {cat:"Cílios",nome:"Lash lifting",desc:"Curvatura natural com hidratação",preco:120,min:60,ativo:true},
+        {cat:"Cílios",nome:"Extensão fio a fio",desc:"Volume leve e natural",preco:150,min:120,ativo:true},
+        {cat:"Unhas",nome:"Mão",desc:"Cutilagem e esmaltação",preco:30,min:40,ativo:true},
+        {cat:"Unhas",nome:"Pé e mão",desc:"Completo",preco:55,min:80,ativo:true},
+        {cat:"Unhas",nome:"Esmaltação em gel",desc:"Dura até 3 semanas",preco:70,min:60,ativo:true},
+        {cat:"Cabelo",nome:"Corte feminino",desc:"Lavagem e finalização",preco:60,min:60,ativo:true},
+        {cat:"Cabelo",nome:"Escova",desc:"Lisa ou modelada",preco:50,min:45,ativo:true}]},
     agenda: [
       {id:uid(),data:ont,hora:"10:00",nome:"Ana Paula",fone:"",servico:"Design com henna",preco:45,valor:45,feito:true},
       {id:uid(),data:ont,hora:"14:00",nome:"Juliana",fone:"",servico:"Lash lifting",preco:120,valor:120,feito:true},
       {id:uid(),data:hj,hora:"09:30",nome:"Mariana",fone:"",servico:"Design de sobrancelhas",preco:35,valor:35,feito:true},
       {id:uid(),data:hj,hora:"11:00",nome:"Fernanda",fone:"",servico:"Micropigmentação fio a fio",preco:350,valor:null,feito:false},
-      {id:uid(),data:hj,hora:"15:30",nome:"Carla",fone:"",servico:"Corte",preco:60,valor:null,feito:false},
+      {id:uid(),data:hj,hora:"15:30",nome:"Carla",fone:"",servico:"Corte feminino",preco:60,valor:null,feito:false},
       {id:uid(),data:amanha,hora:"10:00",nome:"Beatriz",fone:"",servico:"Design com henna",preco:45,valor:null,feito:false}],
     saidas: [{id:uid(),data:hj,descricao:"Material (henna e lâminas)",valor:40}],
-    midia: [],
-    produtos: [{id:"p1",nome:"Sérum para sobrancelhas",custo:25,preco:59,estoque:8},{id:"p2",nome:"Pinça profissional",custo:15,preco:35,estoque:5}],
+    midia: [{id:"m0",tipo:"foto",url:"https://images.unsplash.com/photo-1589710751893-f9a6770ad71b?auto=format&fit=crop&w=900&q=70",legenda:"Extensão de cílios"}, {id:"m1",tipo:"foto",url:"https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=900&q=70",legenda:"Unhas"}, {id:"m2",tipo:"foto",url:"https://images.unsplash.com/photo-1516220362602-dba5272034e7?auto=format&fit=crop&w=900&q=70",legenda:"Sobrancelhas"}, {id:"m3",tipo:"foto",url:"https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=900&q=70",legenda:"Escova"}, {id:"m4",tipo:"foto",url:"https://images.unsplash.com/photo-1610992015762-45dca7fa3a85?auto=format&fit=crop&w=900&q=70",legenda:"Esmaltação"}, {id:"m5",tipo:"foto",url:"https://images.unsplash.com/photo-1770999086860-143f54adf01b?auto=format&fit=crop&w=900&q=70",legenda:"Cílios"}, {id:"m6",tipo:"foto",url:"https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?auto=format&fit=crop&w=900&q=70",legenda:"Cabelo"}, {id:"m7",tipo:"foto",url:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=900&q=70",legenda:"Produtos"}],
+    produtos: [{id:"p1",nome:"Sérum para sobrancelhas",custo:25,preco:59,estoque:8},{id:"p2",nome:"Pinça profissional",custo:15,preco:35,estoque:5},
+      {id:"p3",nome:"Óleo para cutículas",custo:8,preco:22,estoque:14},{id:"p4",nome:"Máscara de cílios",custo:18,preco:45,estoque:6},{id:"p5",nome:"Esmalte em gel",custo:12,preco:29,estoque:20}],
     fiados: [{id:"f1",data:ont,nome:"Patrícia",fone:"",descricao:"Sérum para sobrancelhas",valor:59,pago:false}],
     movs: [{id:uid(),data:hj,tipo:"venda",descricao:"Pinça profissional",valor:35,produto_id:"p2",qtd:1,fiado_id:null}]
   });
-  let DB; try{ DB = JSON.parse(sessionStorage.getItem("fs-demo")); }catch(e){}
+  let DB; try{ DB = JSON.parse(sessionStorage.getItem("fs-demo2")); }catch(e){}
   if(!DB) DB = inicial();
-  const grava = () => { try{ sessionStorage.setItem("fs-demo", JSON.stringify(DB)); }catch(e){} };
+  const grava = () => { try{ sessionStorage.setItem("fs-demo2", JSON.stringify(DB)); }catch(e){} };
   const erro = c => { const e = new Error(c); e.codigo = c; throw e; };
   const ativos = l => l.filter(x => !x.cancelado);
   const F = {
@@ -308,9 +327,14 @@ if(ehDemo() && !(demoPrazo() > Date.now())){
   document.addEventListener("DOMContentLoaded", () => {
     const f = document.createElement("div");
     f.setAttribute("role", "note");
-    f.style.cssText = "position:sticky;top:0;z-index:50;background:#B5706B;color:#fff;text-align:center;font:600 14px/1.3 system-ui,sans-serif;padding:8px 12px";
-    const ate = new Date(demoPrazo()); f.innerHTML = 'MODO EXEMPLO: teste à vontade, nada fica salvo. Vale até ' + ate.toLocaleDateString("pt-BR") + ' ' + ate.toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"}) + '. <a href="#" style="color:#fff">Recomeçar</a>';
-    f.querySelector("a").onclick = e => { e.preventDefault(); try{ sessionStorage.removeItem("fs-demo"); }catch(x){} location.reload(); };
+    f.style.cssText = "position:fixed;top:0;left:0;right:0;z-index:80;height:34px;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;overflow:hidden;"
+      + "background:var(--destaque,#D9A84E);color:var(--sobre-destaque,#111);font:700 13px/1 system-ui,sans-serif;padding:0 12px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box";
+    const ate = new Date(demoPrazo());
+    f.innerHTML = '<span>MODO EXEMPLO · vale até ' + ate.toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"}) + ' de ' + ate.toLocaleDateString("pt-BR", {day: "2-digit", month: "2-digit"}) + '</span><a href="#" style="color:inherit">Recomeçar</a>';
+    const st = document.createElement("style");
+    st.textContent = "html{padding-top:34px}.topo:not(main .topo){top:34px}html{background:var(--fundo)}";
+    document.head.appendChild(st);
+    f.querySelector("a").onclick = e => { e.preventDefault(); try{ sessionStorage.removeItem("fs-demo2"); }catch(x){} location.reload(); };
     document.body.prepend(f);
   });
 }

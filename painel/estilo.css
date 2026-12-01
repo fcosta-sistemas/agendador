@@ -80,3 +80,84 @@ input[type=checkbox]{width:28px;height:28px;vertical-align:middle;accent-color:v
 .kpis.tres{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .kpis.tres .kpi{padding:8px}
 .kpis.tres .kpi b{font-size:1rem}
+
+/* ===================================================================
+   Camada "R-17 ADM": couro escuro, brilho de latão, letras altas.
+   Tudo sai das 3 cores do painel (fundo, destaque, letras), então
+   continua editável em Ajustes > Cores.
+   =================================================================== */
+:root{--destaque-claro:#E8C88A;--destaque-escuro:#9C7838;--destaque-suave:#2b2118;--fundo-2:#1a1410;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--caixa:uppercase;--peso:900;--esp:.01em;
+  --verde:#3FA46A;--vermelho:#C8493F;--raio:22px}
+:root[data-fonte="elegante"]{--display:"Playfair Display",Georgia,serif;--caixa:none;--peso:600;--esp:-.01em}
+html{background:var(--fundo)}
+body{font-family:var(--body);font-size:17px;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 60% at 100% 0%,var(--destaque-suave),transparent 55%) no-repeat,var(--fundo);min-height:100vh}
+main{max-width:640px;padding:14px max(16px,env(safe-area-inset-right,0px)) 70px max(16px,env(safe-area-inset-left,0px))}
+h1,h2{font-family:var(--display);font-weight:var(--peso);text-transform:var(--caixa);letter-spacing:var(--esp);line-height:.98;text-wrap:balance}
+h1{font-size:clamp(2.3rem,9vw,3rem);margin:6px 0 18px}
+h2{font-size:1.65rem;margin:28px 0 12px;color:var(--destaque)}
+label{font-size:.95rem;font-weight:700;letter-spacing:.01em}
+.dica{color:var(--suave)}
+
+/* topo com a marca */
+.topo{padding:4px 0 18px;border-bottom:1px solid var(--linha);margin-bottom:18px}
+.topo img{width:54px;height:54px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--destaque),0 0 0 7px color-mix(in srgb,var(--destaque) 14%,transparent)}
+.topo b{font-family:var(--display);font-weight:var(--peso);text-transform:var(--caixa);font-size:1.6rem;letter-spacing:.02em;line-height:1}
+.topo small{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--destaque)}
+
+/* botões */
+.b{border-radius:999px;font-family:var(--body);font-weight:800;transition:transform .15s,box-shadow .15s,filter .15s;-webkit-tap-highlight-color:transparent}
+.b:active{transform:scale(.98)}
+.b-d,.b-azul{background:linear-gradient(135deg,var(--destaque-claro),var(--destaque) 50%,var(--destaque-escuro));color:var(--sobre-destaque);box-shadow:0 14px 30px -16px var(--destaque)}
+.b-l{background:var(--cartao);color:var(--texto);border:1.5px solid var(--linha)}
+.b-l:hover{border-color:var(--destaque)}
+.b-ama,.b-lar{background:transparent;color:var(--destaque);border:1.5px solid var(--destaque)}
+.b-verde{background:color-mix(in srgb,var(--verde) 18%,var(--cartao));color:var(--texto);border:1.5px solid var(--verde)}
+.b-verm{background:color-mix(in srgb,var(--vermelho) 22%,var(--cartao));color:var(--texto);border:1.5px solid var(--vermelho)}
+.b-zap{background:var(--zap);color:#04210F;box-shadow:0 14px 30px -16px rgba(37,211,102,.8)}
+.b.gg{border-radius:var(--raio);font-family:var(--display);font-weight:var(--peso);text-transform:var(--caixa);letter-spacing:.03em;font-size:1.9rem;padding:26px 18px}
+.b.p{border-radius:999px}
+.voltar{border-radius:999px;border:1.5px solid var(--linha);background:var(--cartao);font-family:var(--body);font-size:.95rem;padding:9px 16px}
+
+/* início: atalhos em cartões */
+.grade{gap:12px}
+.grade .b{border-radius:var(--raio);min-height:112px;font-family:var(--display);font-weight:var(--peso);text-transform:var(--caixa);font-size:1.35rem;letter-spacing:.03em;justify-content:flex-end;align-items:flex-start;text-align:left;padding:16px 18px;position:relative;overflow:hidden}
+.grade .b span{font-size:1.6rem;line-height:1;margin-bottom:auto}
+.grade .b-l{background:linear-gradient(160deg,var(--destaque-suave),var(--cartao) 70%)}
+#inicio .gg:first-of-type{min-height:120px}
+
+/* campos */
+input,select,textarea{border-radius:14px;border:1.5px solid var(--linha);background:var(--fundo-2);font-family:var(--body);font-size:1.08rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--destaque);box-shadow:0 0 0 4px color-mix(in srgb,var(--destaque) 18%,transparent)}
+input[type=checkbox]{width:24px;height:24px}
+
+/* cartões, agenda e caixa */
+.cartao{border-radius:var(--raio);background:linear-gradient(170deg,color-mix(in srgb,var(--destaque) 6%,var(--cartao)),var(--cartao) 40%);padding:18px}
+.cartao .hora{font-family:var(--mono);font-size:1.7rem;color:var(--destaque);letter-spacing:-.02em}
+.cartao .nome{font-size:1.15rem}
+.kpi{border-radius:18px;background:var(--cartao)}
+.kpi small{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.kpi b{font-family:var(--mono);font-size:1.3rem}
+.kpi.tot{background:linear-gradient(135deg,var(--destaque-suave),var(--cartao));border:1.5px solid var(--destaque)}
+.linha .v{font-family:var(--mono)}
+.entra{color:var(--verde)}.sai{color:var(--vermelho)}
+.faixa{border-radius:18px;border:1.5px dashed var(--destaque);background:var(--destaque-suave);font-weight:600}
+.faixa.alerta{border-style:solid}
+.dia .b{border-radius:14px}
+.dia input{font-family:var(--mono)}
+
+/* serviços, horário, cores */
+.serv-ed{border-radius:var(--raio);padding:16px;background:var(--cartao)}
+.serv-ed input[name=nome]{font-weight:800}
+.serv-ed input[name=preco]{font-family:var(--mono);font-weight:700;color:var(--destaque)}
+.dias-h .d{border-radius:14px;border:1px solid var(--linha)}
+.paleta{border-radius:16px;border-width:2px}
+.fotos div{border-radius:14px}
+
+.cred{opacity:.8}
+.cred img{box-shadow:0 0 0 1.5px var(--destaque)}
+.modal .cx{border-radius:var(--raio)}
+.carregando{font-family:var(--mono);letter-spacing:.1em}
+@media (prefers-reduced-motion:reduce){.b{transition:none}}

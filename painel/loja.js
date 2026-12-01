@@ -182,4 +182,5 @@ $("cSaida").onclick = () => lancar("saida");
   document.title = "Loja · " + (CFG.nome_curto || CFG.nome || "");
   $("carregando").hidden = true;
   prenderVoltar("loja"); mostrar("loja");
+  if(location.hash === "#produtos") ir("produtos");
 })();

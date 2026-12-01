@@ -1,0 +1,11 @@
+ENVIAR AO GITHUB (versao 2: visual estilo R-17)
+=================================================
+
+1. Abra https://github.com/fcosta-sistemas/agendador
+2. Clique em "Add file" > "Upload files".
+3. Abra esta pasta, aperte Ctrl + A (seleciona tudo: comum.js, index.html e a pasta painel).
+4. Arraste tudo para o GitHub. NAO arraste esta pasta inteira.
+5. Clique em "Commit changes" (botao verde).
+6. Espere 2 minutos.
+
+NAO envie o gerador.html.

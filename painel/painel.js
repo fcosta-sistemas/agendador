@@ -114,7 +114,7 @@ TELAS.inicio = () => {
   f.innerHTML = `⭐ ${esc(PLANOS[INFO.plano] || "")}: ${esc(textoValidade(v))}. <a href="#" id="faixaRenovar">Renovar</a>`;
   const fr = $("faixaRenovar"); if(fr) fr.onclick = e => { e.preventDefault(); ir("a_plano"); };
   $("faixaComece").hidden = !!(CFG.whatsapp && (CFG.servicos || []).length);
-  $("verSite").href = linkSite(); $("btnLoja").href = "loja.html?n=" + encodeURIComponent(SLUG);
+  $("verSite").href = linkSite(); $("btnLoja").href = "loja.html?n=" + encodeURIComponent(SLUG); $("btnProdutos").href = "loja.html?n=" + encodeURIComponent(SLUG) + "#produtos";
   $("instPainel").hidden = jaInstalado();
 };
 document.addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if(b){ e.preventDefault(); ir(b.dataset.ir); } });
@@ -328,9 +328,9 @@ $("vdPostar").onclick = async () => {
 $("vdLista").onclick = e => { const b = e.target.closest("[data-md]"); if(b) doisToques(b, () => adm("fs_midia_del", {p_id: b.dataset.md}).then(TELAS.videos).catch(() => {}), "Toque de novo"); };
 
 /* ================= AJUSTES ================= */
-let logoNova;   /* undefined = sem mudança; "" = tirar */
+let logoNova, capaNova;   /* undefined = sem mudança; "" = tirar */
 TELAS.a_nome = () => {
-  logoNova = undefined; msg("nMsg", "");
+  logoNova = undefined; capaNova = undefined; msg("nMsg", ""); verCapa(CFG.capa);
   $("nNome").value = CFG.nome || ""; $("nCurto").value = CFG.nome_curto || ""; $("nSlogan").value = CFG.slogan || "";
   $("nBotao").value = CFG.botao_texto || ""; $("nSobre").value = CFG.sobre || ""; verLogo(CFG.logo);
 };
@@ -338,22 +338,27 @@ function verLogo(src){ $("nLogoVer").src = src || ""; $("nLogoVer").hidden = !sr
 $("nLogo").onchange = async e => { const a = e.target.files[0]; e.target.value = ""; if(!a) return;
   try{ logoNova = await comprimirFoto(a, 512, true); if(logoNova.length > 400000) logoNova = await comprimirFoto(a, 320, true); verLogo(logoNova); }catch(err){ msg("nMsg", "Não consegui abrir essa imagem."); } };
 $("nTirarLogo").onclick = () => { logoNova = ""; verLogo(""); };
+function verCapa(src){ $("nCapaVer").src = src || ""; $("nCapaVer").hidden = !src; $("nSemCapa").hidden = !!src; }
+$("nCapa").onchange = async e => { const a = e.target.files[0]; e.target.value = ""; if(!a) return;
+  try{ capaNova = await comprimirFoto(a, 1600); if(capaNova.length > 900000) capaNova = await comprimirFoto(a, 1100); verCapa(capaNova); }catch(err){ msg("nMsg", "Não consegui abrir essa imagem."); } };
+$("nTirarCapa").onclick = () => { capaNova = ""; verCapa(""); };
 $("nSalvar").onclick = () => {
   const nome = $("nNome").value.trim(); if(!nome) return msg("nMsg", "Digite o nome do negócio.");
   const p = {nome, nome_curto: $("nCurto").value.trim() || nome.slice(0, 14), slogan: $("nSlogan").value.trim(), botao_texto: $("nBotao").value.trim(), sobre: $("nSobre").value.trim()};
   if(logoNova !== undefined) p.logo = logoNova;
-  salvarCfg(p, "nMsg").then(ok => { if(ok) logoNova = undefined; });
+  if(capaNova !== undefined) p.capa = capaNova;
+  salvarCfg(p, "nMsg").then(ok => { if(ok){ logoNova = undefined; capaNova = undefined; } });
 };
 
 TELAS.a_cores = () => {
-  const c = cores(CFG); $("crFundo").value = c.fundo; $("crDest").value = c.destaque; $("crTexto").value = c.texto; msg("crMsg", "");
+  const c = cores(CFG); $("crFundo").value = c.fundo; $("crDest").value = c.destaque; $("crTexto").value = c.texto; $("crFonte").value = CFG.fonte || "forte"; msg("crMsg", "");
   $("crPaletas").innerHTML = PALETAS.map((p, i) => `<button class="paleta" data-pal="${i}" style="background:${p.fundo};color:${p.texto}"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:${p.destaque};vertical-align:middle;margin-right:6px"></span>${p.nome}</button>`).join("");
 };
-const verCores = () => aplicarTema({cores: {fundo: $("crFundo").value, destaque: $("crDest").value, texto: $("crTexto").value}});
+const verCores = () => aplicarTema({cores: {fundo: $("crFundo").value, destaque: $("crDest").value, texto: $("crTexto").value}, fonte: $("crFonte").value});
 $("crPaletas").onclick = e => { const b = e.target.closest("[data-pal]"); if(!b) return; const p = PALETAS[b.dataset.pal];
   $("crFundo").value = p.fundo; $("crDest").value = p.destaque; $("crTexto").value = p.texto; verCores(); };
-["crFundo","crDest","crTexto"].forEach(i => $(i).oninput = verCores);
-$("crSalvar").onclick = () => salvarCfg({cores: {fundo: $("crFundo").value, destaque: $("crDest").value, texto: $("crTexto").value}}, "crMsg");
+["crFundo","crDest","crTexto","crFonte"].forEach(i => $(i).oninput = verCores);
+$("crSalvar").onclick = () => salvarCfg({cores: {fundo: $("crFundo").value, destaque: $("crDest").value, texto: $("crTexto").value}, fonte: $("crFonte").value}, "crMsg");
 
 TELAS.a_contato = () => { $("ctZap").value = CFG.whatsapp || ""; $("ctEnd").value = CFG.endereco || ""; $("ctInsta").value = CFG.instagram || "";
   $("ctAss").value = CFG.assinatura || CFG.nome || ""; msg("ctMsg", ""); };
