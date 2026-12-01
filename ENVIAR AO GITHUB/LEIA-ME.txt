@@ -1,0 +1,11 @@
+ENVIAR AO GITHUB
+================
+
+1. Abra https://github.com/fcosta-sistemas/agendador
+2. Clique em "Add file" > "Upload files".
+3. Arraste o arquivo comum.js desta pasta.
+4. Clique em "Commit changes" (botao verde).
+5. Espere 2 minutos. Pronto: o link de exemplo passa a funcionar.
+
+O que mudou: painel de exemplo sem senha (link vale 1 dia).
+NAO envie o gerador.html.
