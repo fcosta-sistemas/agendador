@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Instalar FCOSTA Sites</title>
+<link rel="stylesheet" href="painel/estilo.css">
+</head>
+<body>
+<main>
+<div class="topo"><img src="fcosta.jpg" alt=""><div class="t"><b>Instalador do banco</b><small>FCOSTA Sites</small></div></div>
+<h1>Instalar ou atualizar o banco</h1>
+<p class="dica">Usa o mesmo Supabase da R-17, mas em tabelas separadas (começam com <b>fs_</b>). A R-17 não muda nada.</p>
+
+<div class="cartao">
+  <b>1. Crie a senha mestre</b>
+  <p class="dica" style="margin-top:6px">É a senha da sua área de gerar códigos. Só precisa na primeira vez. Se já instalou antes, pode deixar em branco: a senha antiga continua.</p>
+  <label for="m1">Senha mestre (mínimo 6)</label><input id="m1" type="password" autocomplete="new-password">
+  <label for="m2">Repita a senha mestre</label><input id="m2" type="password" autocomplete="new-password">
+</div>
+
+<div class="cartao">
+  <b>2. Copie o comando</b>
+  <div class="msg" id="msg"></div>
+  <button class="b b-d gg" id="copiar" style="margin-top:10px">📋 COPIAR COMANDO</button>
+</div>
+
+<div class="cartao">
+  <b>3. Cole no Supabase</b>
+  <ol style="padding-left:22px;line-height:1.8;margin:8px 0 0">
+    <li>Abra o <a href="https://supabase.com/dashboard/project/avvhnajfczdedlydkcrb/sql/new" target="_blank" rel="noopener">SQL Editor do Supabase</a>.</li>
+    <li>Clique na área branca, apague o que tiver (Ctrl + A e Delete) e cole (Ctrl + V).</li>
+    <li>Clique em <b>Run</b>. Tem que aparecer <b>Success</b>.</li>
+    <li>Se aparecer um aviso amarelo, clique em <b>Run this query</b>.</li>
+  </ol>
+</div>
+
+<div class="cartao">
+  <b>4. Pronto!</b>
+  <p class="dica" style="margin-top:6px">Agora abra o <a href="gerador.html">Gerador de códigos</a> e entre com a senha mestre.</p>
+</div>
+</main>
+<script>
+document.getElementById("copiar").onclick = async () => {
+  const m = document.getElementById("msg"), a = document.getElementById("m1").value, b = document.getElementById("m2").value;
+  const erro = t => { m.textContent = t; m.className = "msg erro"; };
+  if(a && a.length < 6) return erro("A senha mestre precisa ter pelo menos 6 letras ou números.");
+  if(a !== b) return erro("As duas senhas estão diferentes.");
+  let sql;
+  try{ const r = await fetch("banco.sql?" + Date.now()); if(!r.ok) throw 0; sql = await r.text(); }
+  catch(e){ return erro("Não consegui carregar o comando. Confira a internet e tente de novo."); }
+  if(a) sql += "\n-- senha mestre (só grava se ainda não existir)\ninsert into public.fs_admin(chave, valor) values ('mestre', extensions.crypt('"
+    + a.replace(/'/g, "''") + "', extensions.gen_salt('bf'))) on conflict (chave) do nothing;\n";
+  let ok = false;
+  try{ await navigator.clipboard.writeText(sql); ok = true; }catch(e){}
+  if(!ok){ const t = document.createElement("textarea"); t.value = sql; document.body.appendChild(t); t.select(); try{ ok = document.execCommand("copy"); }catch(e){} t.remove(); }
+  m.textContent = ok ? "✅ Copiado! Agora cole no Supabase e clique em Run." : "Não deu para copiar. Tente pelo computador.";
+  m.className = "msg " + (ok ? "ok" : "erro");
+};
+</script>
+</body>
+</html>

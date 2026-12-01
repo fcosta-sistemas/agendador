@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FCOSTA Sites</title>
+<meta name="description" content="Site, agenda e loja para o seu negócio.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Site do cliente. Visual de vitrine: foto grande na abertura, faixa com os serviços, cardápio de preços em cartões.
+   As 3 cores (fundo, destaque, letras) vêm do painel; o resto é calculado a partir delas. */
+:root{--fundo:#15100D;--destaque:#D9A84E;--texto:#F3EADC;--cartao:#211a16;--linha:#3a2f28;--suave:#b5a898;--sobre-destaque:#111;--zap:#25D366;
+  --destaque-claro:#E8C88A;--destaque-escuro:#9C7838;--destaque-suave:#2b2118;--fundo-2:#1a1410;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--caixa:uppercase;--peso:900;--esp:.01em}
+:root[data-fonte="elegante"]{--display:"Playfair Display",Georgia,"Times New Roman",serif;--caixa:none;--peso:600;--esp:-.01em}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:var(--peso);text-transform:var(--caixa);letter-spacing:var(--esp);line-height:.98;margin:0;text-wrap:balance}
+h2{font-size:clamp(2.3rem,7vw,3.6rem)}
+.olho{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--destaque);margin-bottom:12px}
+.olho::before{content:"";width:26px;height:2px;background:currentColor}
+section{padding-block:clamp(64px,10vw,104px)}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 30px;flex-wrap:wrap;margin-bottom:34px}
+.cab p{color:var(--suave);max-width:44ch;margin:0}
+:focus-visible{outline:3px solid var(--destaque);outline-offset:3px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 28px;font:800 1.05rem var(--body);text-decoration:none;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-zap{background:var(--zap);color:#04210F;box-shadow:0 14px 30px -12px rgba(37,211,102,.7)}
+.btn-d{background:linear-gradient(135deg,var(--destaque-claro),var(--destaque) 50%,var(--destaque-escuro));color:var(--sobre-destaque);box-shadow:0 14px 30px -14px var(--destaque)}
+.btn-l{background:transparent;color:var(--texto);box-shadow:inset 0 0 0 1.5px var(--linha)}
+.btn-l:hover{box-shadow:inset 0 0 0 1.5px var(--destaque)}
+.btn.sm{padding:10px 16px;font-size:.88rem;box-shadow:none}.btn.sm svg{width:18px;height:18px}
+@media (max-width:600px){.topo .btn.sm{font-size:0;gap:0;padding:11px;width:44px;height:44px}.topo .btn.sm svg{width:22px;height:22px}}
+
+/* topo fixo */
+.topo{position:fixed;inset:0 0 auto 0;z-index:40;padding-top:env(safe-area-inset-top,0px);transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+.topo.solido{background:color-mix(in srgb,var(--fundo) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:70px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.marca img,.marca .ini{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px var(--destaque)}
+.marca .ini{display:grid;place-items:center;background:var(--destaque);color:var(--sobre-destaque);font:800 1rem var(--body)}
+.marca b{font-family:var(--display);font-weight:var(--peso);text-transform:var(--caixa);font-size:1.35rem;letter-spacing:.02em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.menu a:hover{opacity:1;color:var(--destaque)}
+@media (max-width:860px){.menu{display:none}}
+
+/* abertura */
+.hero{position:relative;min-height:min(100svh,860px);display:flex;align-items:flex-end;padding:130px 0 64px;isolation:isolate;overflow:hidden}
+.hero .bg{position:absolute;inset:0;z-index:-2;background:var(--fundo-2) center/cover no-repeat;transform:scale(1.04);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1.12)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,var(--fundo) 55%,transparent) 0%,color-mix(in srgb,var(--fundo) 30%,transparent) 35%,color-mix(in srgb,var(--fundo) 92%,transparent) 80%,var(--fundo) 100%)}
+.hero.semfoto{min-height:auto;padding-top:150px;background:radial-gradient(120% 80% at 85% 0%,var(--destaque-suave),transparent 60%)}
+.hero.semfoto .bg{display:none}
+.hero .logo{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:20px;box-shadow:0 0 0 2px var(--destaque),0 0 0 9px color-mix(in srgb,var(--destaque) 15%,transparent)}
+.hero h1{font-size:clamp(3.4rem,13vw,8.2rem);line-height:.88;max-width:14ch}
+.hero h1 span{color:var(--destaque)}
+.hero p.slogan{font-size:clamp(1.08rem,2.4vw,1.3rem);max-width:36ch;margin:18px 0 28px;opacity:.92}
+.hero .botoes{display:flex;flex-wrap:wrap;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-size:.95rem;opacity:.9}
+.meta span{display:inline-flex;align-items:center;gap:8px}
+.ponto{width:9px;height:9px;border-radius:50%;background:var(--suave)}
+.ponto.on{background:var(--zap);box-shadow:0 0 0 4px rgba(37,211,102,.22)}
+@media (prefers-reduced-motion:reduce){.hero .bg{animation:none}}
+
+/* faixa que corre */
+.faixa{background:linear-gradient(90deg,var(--destaque-escuro),var(--destaque),var(--destaque-escuro));color:var(--sobre-destaque);overflow:hidden;white-space:nowrap;padding:13px 0}
+.faixa div{display:inline-block;font-family:var(--display);font-weight:var(--peso);text-transform:var(--caixa);font-size:1.5rem;letter-spacing:.05em;animation:corre 34s linear infinite}
+.faixa span{margin:0 20px}.faixa i{font-style:normal;opacity:.55}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.faixa div{animation:none}}
+
+/* avisos */
+.avisos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.aviso{background:var(--cartao);border:1px solid var(--linha);border-radius:20px;padding:22px 22px 20px;font-size:1.08rem;white-space:pre-line;position:relative}
+.aviso::before{content:"";position:absolute;left:22px;top:0;width:44px;height:3px;background:var(--destaque);border-radius:0 0 3px 3px}
+.aviso small{display:block;color:var(--suave);font-family:var(--mono);font-size:.78rem;margin-top:10px}
+
+/* cardápio de serviços */
+.cardapio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.grupo{background:var(--cartao);border:1px solid var(--linha);border-radius:24px;padding:22px 22px 10px}
+.grupo h3{font-size:1.7rem;color:var(--destaque);margin-bottom:6px}
+.serv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px dashed var(--linha)}
+.serv:last-child{border-bottom:0}
+.serv b{font-weight:800;font-size:1.05rem}
+.serv span{grid-column:1;color:var(--suave);font-size:.92rem}
+.serv .pr{grid-row:1;grid-column:2;font-family:var(--mono);font-weight:700;color:var(--destaque);white-space:nowrap}
+.serv .min{grid-column:2;text-align:right;font-family:var(--mono);font-size:.76rem;color:var(--suave)}
+
+/* sobre */
+.sobre{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.sobre .txt{font-size:1.15rem;white-space:pre-line}
+.sobre img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:26px;box-shadow:0 40px 70px -40px #000}
+@media (max-width:760px){.sobre{grid-template-columns:1fr}.sobre img{aspect-ratio:4/3}}
+
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-bottom:16px}
+.gal figure{margin:0;border-radius:18px;overflow:hidden;background:var(--cartao);aspect-ratio:4/5;cursor:zoom-in;border:1px solid var(--linha)}
+.gal figure:nth-child(even){transform:translateY(16px)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.05)}
+@media (max-width:900px){.gal{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.gal{grid-template-columns:repeat(2,1fr);gap:10px}}
+.vids{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.vframe{position:relative;padding-bottom:56.25%;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--linha)}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* horário e contato */
+.info{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.bloco{background:var(--cartao);border:1px solid var(--linha);border-radius:24px;padding:26px}
+.bloco h3{font-size:1.9rem;margin-bottom:14px}
+.horas{display:grid;gap:2px}
+.horas div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--linha);padding:9px 0;font-variant-numeric:tabular-nums}
+.horas div:last-child{border-bottom:0}
+.horas span:last-child{font-family:var(--mono);font-size:.92rem}
+.horas .hj{color:var(--destaque);font-weight:800}
+.contato{display:grid;gap:12px;font-size:1.05rem;margin:0 0 16px}
+.contato a{text-decoration:none}.contato a:hover{color:var(--destaque)}
+.contato div{display:flex;gap:10px;align-items:flex-start}
+.contato svg{width:22px;height:22px;flex:none;color:var(--destaque);margin-top:2px}
+.mapa{border-radius:16px;overflow:hidden;border:1px solid var(--linha)}
+.mapa iframe{width:100%;height:240px;border:0;display:block}
+
+.inst{background:linear-gradient(140deg,var(--destaque-suave),var(--cartao));border:1px solid var(--linha);border-radius:26px;padding:30px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.inst h2{font-size:clamp(1.8rem,5vw,2.6rem)}
+.inst p{color:var(--suave);margin:8px 0 0}
+footer{padding:34px 0 130px;text-align:center;color:var(--suave);font-size:.9rem;border-top:1px solid var(--linha)}
+footer .cred{display:inline-flex;align-items:center;gap:10px;color:var(--suave);text-decoration:none}
+footer img{width:36px;height:36px;border-radius:50%}
+.fixo{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,var(--fundo) 45%);display:flex;justify-content:center;transform:translateY(110%);transition:transform .3s}
+.fixo.on{transform:none}
+.fixo .btn{width:100%;max-width:520px}
+.lb{position:fixed;inset:0;background:rgba(6,5,4,.92);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.lb.on{display:flex}.lb img{max-height:88vh;border-radius:14px;box-shadow:0 30px 80px #000}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:70;padding:16px}
+.modal.on{display:flex}
+.modal .cx{background:var(--fundo);border:1px solid var(--linha);border-radius:22px;padding:24px;max-width:420px;width:100%}
+.modal ol{font-size:1.05rem;padding-left:22px;line-height:1.8}
+.carregando{min-height:70vh;display:grid;place-items:center;color:var(--suave);font-size:1.2rem}
+[hidden]{display:none!important}
+/* entrada suave */
+.sobe{animation:sobe .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sobe{from{transform:translateY(24px);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sobe{animation:none}}
+</style>
+</head>
+<body>
+<div id="app"><div class="carregando">Carregando…</div></div>
+
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
+<div class="modal" id="modal"><div class="cx"><h3 style="margin-top:0">Como instalar</h3><ol id="passos"></ol><button class="btn btn-d" style="width:100%" id="fechar">Entendi</button></div></div>
+
+<script src="comum.js"></script>
+<script>
+const SLUG = (new URLSearchParams(location.search).get("n") || "").toLowerCase().trim();
+if(SLUG && location.pathname.endsWith("/")) history.replaceState(null, "", location.pathname + "index.html" + location.search);
+const DIAS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+
+function paginaFcosta(){
+  document.title = "FCOSTA Sites";
+  $("app").innerHTML = `
+  <header class="hero"><div class="wrap">
+    <img class="logo" src="fcosta.jpg" alt="FCOSTA" style="border-radius:50%">
+    <h1>FCOSTA Sites</h1>
+    <p>Site, agenda, caixa e loja para o seu negócio. Tudo no celular, simples de usar.</p>
+    <a class="btn btn-zap" href="https://wa.me/${FS.zapFcosta}?text=${encodeURIComponent("Olá! Quero saber do FCOSTA Sites para o meu negócio.")}" target="_blank" rel="noopener">💬 Falar no WhatsApp</a>
+  </div></header>
+  <section><div class="wrap"><h2><small>O que vem</small>Tudo editável no painel</h2>
+    <div class="avisos">
+      <div class="aviso">🌐 Site do seu negócio com logo, cores, serviços, fotos, vídeos, horário e mapa.</div>
+      <div class="aviso">📅 Agenda com aviso no WhatsApp do cliente.</div>
+      <div class="aviso">💰 Caixa do dia, da semana e do mês.</div>
+      <div class="aviso">🛒 Loja com estoque, fiado e cobrança por Pix.</div>
+      <div class="aviso">📲 Vira app no celular (Android e iPhone).</div>
+    </div>
+    <p style="margin-top:24px"><a class="btn btn-l" href="painel/">Já sou cliente: abrir o painel</a></p>
+  </div></section>
+  <footer><div class="wrap">FCOSTA Sistemas &amp; Apps</div></footer>`;
+}
+
+const ICO = {
+  zap: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  insta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>',
+  relogio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+};
+function abertoAgora(h){
+  if(!h) return null; const n = new Date(), d = h[n.getDay()]; if(!d || !d.aberto) return false;
+  const m = n.getHours() * 60 + n.getMinutes(), a = d.abre.split(":").map(Number), f = d.fecha.split(":").map(Number);
+  return m >= a[0] * 60 + a[1] && m < f[0] * 60 + f[1];
+}
+function montar(d){
+  const c = d.config || {}, nome = c.nome || d.nome;
+  aplicarTema(c);
+  document.title = nome;
+  const zap = foneZap(c.whatsapp);
+  const txtBotao = c.botao_texto || "Agende seu horário";
+  const linkZap = zap ? `https://wa.me/${zap}?text=${encodeURIComponent(c.msg_site || ("Olá! Vim pelo site e quero agendar um horário."))}` : "";
+  const servs = (c.servicos || []).filter(s => s.ativo !== false && s.nome);
+  const cats = [...new Set(servs.map(s => s.cat || ""))];
+  const avisos = (c.avisos || []).filter(a => a.texto);
+  const fotos = (d.midia || []).filter(m => m.tipo === "foto"), vids = (d.midia || []).filter(m => m.tipo === "video" && idYoutube(m.url));
+  const capa = c.capa || (fotos[0] && fotos[0].url) || "";
+  const fotoSobre = c.foto_sobre || (fotos[1] && fotos[1].url) || "";
+  const h = c.horario && c.horario.dias, hoje = new Date().getDay();
+  const ini = nome.split(/\s+/).slice(0,2).map(p => p[0]).join("").toUpperCase();
+  const pal = esc(nome).split(" "), titulo = pal.length > 1 ? pal.slice(0, -1).join(" ") + ` <span>${pal.at(-1)}</span>` : `<span>${pal[0]}</span>`;
+  const aberto = abertoAgora(h), hHoje = h && h[hoje];
+  const marca = c.logo ? `<img src="${c.logo}" alt="">` : `<span class="ini">${esc(ini)}</span>`;
+  const botaoZap = (cls) => linkZap ? `<a class="btn btn-zap ${cls || ""}" href="${linkZap}" target="_blank" rel="noopener" aria-label="${esc(txtBotao)}">${ICO.zap}${esc(txtBotao)}</a>` : "";
+  const insta = String(c.instagram || "").replace(/^@/, "");
+
+  $("app").innerHTML = `
+  <header class="topo" id="topo"><div class="wrap">
+    <a class="marca" href="#inicio">${marca}<b>${esc(c.nome_curto || nome)}</b></a>
+    <ul class="menu">${servs.length ? `<li><a href="#servicos">Serviços</a></li>` : ""}${fotos.length ? `<li><a href="#galeria">Galeria</a></li>` : ""}<li><a href="#contato">Contato</a></li></ul>
+    ${botaoZap("sm")}
+  </div></header>
+  <section class="hero${capa ? "" : " semfoto"}" id="inicio"><div class="bg"${capa ? ` style="background-image:url('${esc(capa)}')"` : ""}></div><div class="wrap sobe">
+    ${c.logo && !capa ? `<img class="logo" src="${c.logo}" alt="">` : ""}
+    ${aberto === null ? "" : `<div class="olho">${aberto ? "Aberto agora" : "Fechado agora"}</div>`}
+    <h1>${titulo}</h1>
+    ${c.slogan ? `<p class="slogan">${esc(c.slogan)}</p>` : `<p class="slogan"></p>`}
+    <div class="botoes">${botaoZap("")}${servs.length ? `<a class="btn btn-l" href="#servicos">Ver serviços e preços</a>` : ""}</div>
+    <div class="meta">
+      ${h ? `<span><i class="ponto${aberto ? " on" : ""}"></i>Hoje: ${hHoje && hHoje.aberto ? `${hHoje.abre} às ${hHoje.fecha}` : "fechado"}</span>` : ""}
+      ${c.endereco ? `<span>${ICO.pin.replace("<svg", '<svg width="18" height="18"')}${esc(c.endereco)}</span>` : ""}
+    </div>
+  </div></section>
+  ${servs.length > 1 ? `<div class="faixa" aria-hidden="true"><div>${[0,1].map(() => servs.map(s => `<span>${esc(s.nome)}</span><i>✦</i>`).join("")).join("")}</div></div>` : ""}
+  ${avisos.length ? `<section><div class="wrap"><div class="cab"><div><div class="olho">Fique por dentro</div><h2>Novidades</h2></div></div><div class="avisos">
+    ${avisos.map(a => `<div class="aviso">${esc(a.texto)}${a.data ? `<small>${esc(fmtCurta(a.data))}</small>` : ""}</div>`).join("")}</div></div></section>` : ""}
+  ${servs.length ? `<section id="servicos"><div class="wrap"><div class="cab"><div><div class="olho">${esc(c.titulo_servicos_sub || "Nossos serviços")}</div><h2>${esc(c.titulo_servicos || "Serviços e preços")}</h2></div>
+      <p>Escolha o serviço e chame no WhatsApp para marcar o seu horário.</p></div>
+    <div class="cardapio">${cats.map(cat => `<div class="grupo">${cat ? `<h3>${esc(cat)}</h3>` : ""}${servs.filter(s => (s.cat || "") === cat).map(s => `
+      <div class="serv"><b>${esc(s.nome)}</b>${c.esconder_precos ? "" : `<div class="pr">${Number(s.preco) > 0 ? brl(s.preco) : "Consulte"}</div>`}
+        ${s.desc ? `<span>${esc(s.desc)}</span>` : "<span></span>"}${s.min ? `<div class="min">${s.min} min</div>` : ""}</div>`).join("")}</div>`).join("")}</div>
+  </div></section>` : ""}
+  ${c.sobre ? `<section><div class="wrap sobre"><div><div class="olho">Quem somos</div><h2 style="margin-bottom:18px">Sobre nós</h2><div class="txt">${esc(c.sobre)}</div>
+      <div style="margin-top:24px">${botaoZap("")}</div></div>${fotoSobre ? `<img loading="lazy" src="${esc(fotoSobre)}" alt="">` : ""}</div></section>` : ""}
+  ${fotos.length ? `<section id="galeria"><div class="wrap"><div class="cab"><div><div class="olho">Galeria</div><h2>Nossos trabalhos</h2></div>${insta ? `<a class="btn btn-l sm" href="https://instagram.com/${esc(insta)}" target="_blank" rel="noopener">${ICO.insta}@${esc(insta)}</a>` : ""}</div><div class="gal">
+    ${fotos.map(f => `<figure data-src="${esc(f.url)}"><img loading="lazy" src="${esc(f.url)}" alt="${esc(f.legenda || "")}"></figure>`).join("")}</div></div></section>` : ""}
+  ${vids.length ? `<section><div class="wrap"><div class="cab"><div><div class="olho">Veja na prática</div><h2>Vídeos</h2></div></div><div class="vids">
+    ${vids.map(v => `<div class="vframe"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${idYoutube(v.url)}" title="Vídeo" allowfullscreen></iframe></div>`).join("")}</div></div></section>` : ""}
+  <section id="contato"><div class="wrap"><div class="cab"><div><div class="olho">Venha nos visitar</div><h2>Horário e contato</h2></div></div><div class="info">
+    ${h ? `<div class="bloco"><h3>Quando abrimos</h3><div class="horas">
+      ${[1,2,3,4,5,6,0].map(i => `<div class="${i === hoje ? "hj" : ""}"><span>${DIAS[i]}${i === hoje ? " (hoje)" : ""}</span><span>${h[i] && h[i].aberto ? `${h[i].abre} – ${h[i].fecha}` : "Fechado"}</span></div>`).join("")}</div></div>` : ""}
+    <div class="bloco"><h3>Onde estamos</h3><div class="contato">
+      ${c.endereco ? `<div>${ICO.pin}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.endereco)}" target="_blank" rel="noopener">${esc(c.endereco)}</a></div>` : ""}
+      ${zap ? `<div>${ICO.zap}<a href="https://wa.me/${zap}" target="_blank" rel="noopener">WhatsApp</a></div>` : ""}
+      ${insta ? `<div>${ICO.insta}<a href="https://instagram.com/${esc(insta)}" target="_blank" rel="noopener">@${esc(insta)}</a></div>` : ""}</div>
+      ${c.endereco ? `<div class="mapa"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=${encodeURIComponent(c.endereco)}&output=embed"></iframe></div>` : ""}
+    </div>
+  </div></div></section>
+  <section id="secInst" style="padding-top:0"${jaInstalado() ? " hidden" : ""}><div class="wrap"><div class="inst">
+    <div><h2>Tenha nosso app no celular</h2><p>Fica na tela do seu celular. É só tocar para abrir e agendar.</p></div>
+    <button class="btn btn-d" id="btnInst">📲 Instalar o app</button></div></div></section>
+  <footer><div class="wrap"><a class="cred" href="./" title="FCOSTA Sites"><img src="fcosta.jpg" alt=""><span>desenvolvido por <b>FCOSTA Sistemas &amp; Apps</b></span></a></div></footer>
+  ${linkZap ? `<div class="fixo" id="fixo">${botaoZap("")}</div>` : ""}`;
+
+  const topo = $("topo"), fixo = $("fixo");
+  const rolar = () => { const y = scrollY > 40; topo.classList.toggle("solido", y); if(fixo) fixo.classList.toggle("on", scrollY > innerHeight * .6); };
+  addEventListener("scroll", rolar, {passive: true}); rolar();
+  document.querySelectorAll(".gal figure").forEach(f => f.onclick = () => { $("lbImg").src = f.dataset.src; $("lb").classList.add("on"); });
+  const bi = $("btnInst"); if(bi) bi.onclick = () => instalarApp(p => { $("passos").innerHTML = p.map(x => `<li>${x}</li>`).join(""); $("modal").classList.add("on"); });
+  montarApp(c, SLUG, "site");
+}
+
+$("lb").onclick = () => $("lb").classList.remove("on");
+$("fechar").onclick = () => $("modal").classList.remove("on");
+
+(async () => {
+  if(!SLUG){ paginaFcosta(); return; }
+  try{
+    const d = await rpc("fs_publico", {p_slug: SLUG});
+    if(!d){ $("app").innerHTML = `<div class="carregando"><div style="text-align:center"><p>Página não encontrada.</p><a class="btn btn-l" href="./">Voltar</a></div></div>`; return; }
+    if(!d.ativo){ aplicarTema(d.config); document.title = d.nome;
+      $("app").innerHTML = `<div class="carregando"><div style="text-align:center;padding:20px"><h1>${esc(d.nome)}</h1><p>Site em manutenção. Volte em breve.</p></div></div>`; return; }
+    montar(d);
+  }catch(e){
+    $("app").innerHTML = `<div class="carregando"><div style="text-align:center;padding:20px"><p>Sem internet agora.</p><button class="btn btn-d" onclick="location.reload()">Tentar de novo</button></div></div>`;
+  }
+})();
+</script>
+</body>
+</html>
