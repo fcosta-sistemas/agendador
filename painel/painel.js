@@ -104,10 +104,37 @@ async function abrirPainel(){
   if(INFO.vencido) return mostrarVencido();
   prenderVoltar("inicio"); mostrar("inicio");
 }
-avisoSair = () => msg("iMsg", "Para sair, toque em ⏻ SAIR DO APP.", true);
+avisoSair = () => msg("iMsg", "Para sair, toque em \"Sair do app\".", true);
+
+/* menu de baixo: aparece nas telas de dentro do painel */
+const SEM_MENU = ["entrar", "ativar", "esqueci", "vencido"];
+const _mostrar = mostrar;
+mostrar = function(id){
+  _mostrar(id);
+  const t = $("tabbar"); if(!t) return;
+  t.hidden = SEM_MENU.includes(id) || !INFO;
+  document.body.classList.toggle("com-menu", !t.hidden);
+  const raiz = {a_nome: "ajustes", a_cores: "ajustes", a_contato: "ajustes", a_horario: "ajustes", a_servicos: "ajustes", a_mensagens: "ajustes", a_pix: "ajustes", a_plano: "ajustes", a_senha: "ajustes"}[id] || id;
+  t.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.t === raiz));
+};
+function saudacao(){ const h = new Date().getHours(); return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite"; }
+async function resumoInicio(){
+  const hj = hojeIso();
+  try{
+    const [ag, cx] = await Promise.all([adm("fs_agenda_dia", {p_data: hj}), adm("fs_caixa", {p_de: hj, p_ate: hj})]);
+    const agora = new Date().toTimeString().slice(0, 5);
+    const falta = ag.filter(a => !a.feito), prox = falta.find(a => a.hora >= agora) || falta[0];
+    $("rsHoje").textContent = ag.length; $("rsHojeTxt").textContent = ag.length === 1 ? "agendado" : "agendados";
+    $("rsProx").textContent = prox ? prox.hora : "–"; $("rsProxTxt").textContent = prox ? prox.nome.split(" ")[0] : "ninguém";
+    $("rsCaixa").textContent = brl(cx.entradas.reduce((s, x) => s + Number(x.valor || 0), 0)).replace(",00", "");
+    $("proximos").innerHTML = falta.length ? falta.slice(0, 3).map(a => `<button class="pi" data-ir="agendados"><span class="h">${esc(a.hora)}</span><span class="n"><b>${esc(a.nome)}</b><small>${esc(a.servico || "")}</small></span><span class="v">${Number(a.preco) > 0 ? brl(a.preco) : ""}</span></button>`).join("")
+      : `<div class="vazio">${ag.length ? "Todos de hoje já foram atendidos. 🎉" : "Ninguém agendado para hoje ainda."}</div>`;
+  }catch(e){ $("proximos").innerHTML = `<div class="vazio">Sem internet para mostrar a agenda.</div>`; }
+}
 
 TELAS.inicio = () => {
-  desenharTopo($("topoInicio"), "Painel do dono");
+  desenharTopo($("topoInicio"), saudacao() + " · " + new Date().toLocaleDateString("pt-BR", {weekday: "long", day: "2-digit", month: "2-digit"}));
+  resumoInicio();
   const f = $("faixaPlano"), v = INFO && INFO.validade;
   const dias = v ? Math.ceil((new Date(v) - new Date()) / 864e5) : 999;
   f.hidden = dias > 7; f.className = "faixa alerta";
@@ -215,16 +242,16 @@ async function carregarDia(){
   $("dLista").innerHTML = `<p class="dica">Carregando…</p>`;
   try{ listaDia = await adm("fs_agenda_dia", {p_data: iso}); }
   catch(e){ $("dLista").innerHTML = `<p class="dica">Não foi possível abrir a agenda. Confira a internet.</p>`; return; }
-  if(!listaDia.length){ $("dLista").innerHTML = `<p class="dica">Ninguém agendado neste dia.</p><button class="b b-d" data-ir="agendar">📅 AGENDAR</button>`; return; }
+  if(!listaDia.length){ $("dLista").innerHTML = `<p class="dica">Ninguém agendado neste dia.</p><button class="b b-d" data-ir="agendar">📅 Agendar</button>`; return; }
   const total = listaDia.filter(a => a.feito).reduce((s, a) => s + Number(a.valor != null ? a.valor : a.preco || 0), 0);
   $("dLista").innerHTML = `<p class="dica">${listaDia.length} agendado(s) · executado: <b>${brl(total)}</b></p>` + listaDia.map(a => `
     <div class="cartao${a.feito ? " feito" : ""}" data-id="${a.id}">
       <div class="l1"><div><div class="hora">${esc(a.hora)}</div><div class="nome">${esc(a.nome)}</div>
         <div class="sub">${esc(a.servico || "")}${a.fone ? " · " + esc(a.fone) : ""}</div></div>
         <div style="width:110px"><label style="margin:0 0 4px;font-size:.85rem">Valor R$</label><input class="vl" inputmode="decimal" value="${a.valor != null ? String(a.valor).replace(".", ",") : a.preco != null ? String(a.preco).replace(".", ",") : ""}" style="padding:8px;font-size:1.05rem"${a.feito ? " disabled" : ""}></div></div>
-      <button class="b ${a.feito ? "b-verde" : "b-verm"}" data-ac="feito" style="margin:12px 0 0;flex-direction:column;gap:2px">${a.feito ? "✅ EXECUTADO<small style='font-weight:600;font-size:.8rem'>tocar para desfazer</small>" : "🔴 A EXECUTAR"}</button>
+      <button class="b ${a.feito ? "b-verde" : "b-verm"}" data-ac="feito" style="margin:12px 0 0;flex-direction:column;gap:2px">${a.feito ? "✅ Executado<small style='font-weight:600;font-size:.8rem'>tocar para desfazer</small>" : "🔴 A executar"}</button>
       <div class="acoes">
-        <button class="b p b-lar" data-ac="lembrar">⏰ Lembrar horário no Zap</button>
+        <button class="b p b-lar" data-ac="lembrar">⏰ Lembrar no Zap</button>
         <button class="b p b-l" data-ac="editar">✏️ Mudar</button>
         <button class="b p b-l" data-ac="cancelar">🗑️ Desmarcar</button>
       </div></div>`).join("");
@@ -235,7 +262,7 @@ $("dLista").onclick = async e => {
   const ac = b.dataset.ac;
   if(ac === "feito"){
     const fazer = () => adm("fs_agenda_feito", {p_id: a.id, p_feito: !a.feito, p_valor: numero(card.querySelector(".vl").value) || null}).then(carregarDia).catch(() => {});
-    if(a.feito) doisToques(b, fazer, "Toque de novo para DESFAZER"); else { b.disabled = true; fazer(); }
+    if(a.feito) doisToques(b, fazer, "Toque de novo para desfazer"); else { b.disabled = true; fazer(); }
   }
   if(ac === "lembrar") abrirZap(a.fone, preencher(cfgMsg("msg_lembrete"), {nome: a.nome.split(" ")[0], dia: a.data === hojeIso() ? "hoje" : fmtDia(a.data),
     hora: a.hora, servico: a.servico || "", endereco: CFG.endereco || "", assinatura: assinatura(), valor: a.preco ? brl(a.preco) : ""}));

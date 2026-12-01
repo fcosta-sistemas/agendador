@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Playfair+Display:wght@500;600&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 <main>
@@ -23,7 +23,7 @@
     <div id="campoSlug"><label for="eSlug">Código do seu negócio</label><input id="eSlug" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="ex.: salao-bia"></div>
     <label for="eSenha">Senha</label><input id="eSenha" type="password" autocomplete="current-password">
     <div class="msg" id="eMsg"></div>
-    <button class="b b-d" type="submit">ENTRAR</button>
+    <button class="b b-d" type="submit">Entrar</button>
   </form>
   <button class="b b-l" id="irEsqueci">Esqueci a senha</button>
   <button class="b b-l" id="irAtivar">Primeiro acesso (tenho código de ativação)</button>
@@ -42,7 +42,7 @@
     <label for="aRec">Palavra secreta (para quando esquecer a senha)</label><input id="aRec" autocomplete="off" placeholder="ex.: nome do seu primeiro cachorro">
     <label for="aDica">Dica da palavra secreta (opcional)</label><input id="aDica" autocomplete="off">
     <div class="msg" id="aMsg"></div>
-    <button class="b b-d" type="submit">ATIVAR</button>
+    <button class="b b-d" type="submit">Ativar</button>
   </form>
 </section>
 
@@ -56,7 +56,7 @@
     <label for="qS1">Nova senha</label><input id="qS1" type="password" autocomplete="new-password">
     <label for="qS2">Repita a nova senha</label><input id="qS2" type="password" autocomplete="new-password">
     <div class="msg" id="qMsg"></div>
-    <button class="b b-d" type="submit">SALVAR SENHA NOVA</button>
+    <button class="b b-d" type="submit">Salvar senha nova</button>
   </form>
   <p class="dica">Não lembra a palavra secreta? Fale com a FCOSTA.</p>
   <button class="b b-zap" id="qZap">💬 Falar com a FCOSTA</button>
@@ -69,7 +69,7 @@
   <p id="vTxt"></p>
   <label for="vCod">Código de renovação</label><input id="vCod" autocapitalize="characters" autocomplete="off" placeholder="ABCD-1234">
   <div class="msg" id="vMsg"></div>
-  <button class="b b-d" id="vRenovar">RENOVAR</button>
+  <button class="b b-d" id="vRenovar">Renovar</button>
   <button class="b b-zap" id="vZap">💬 Pedir renovação no WhatsApp</button>
   <button class="b b-l" id="vSair">Sair</button>
 </section>
@@ -78,22 +78,32 @@
 <section data-tela id="inicio" hidden>
   <div class="topo" id="topoInicio"></div>
   <div class="faixa" id="faixaPlano" hidden></div>
-  <div class="faixa" id="faixaComece" hidden>👋 Bem-vindo! Comece em <b>⚙️ AJUSTES</b>: coloque a logo, as cores, o WhatsApp e os serviços.</div>
-  <button class="b b-d gg" data-ir="agendar">📅 AGENDAR</button>
-  <button class="b b-l gg" data-ir="agendados">📋 AGENDADOS</button>
-  <div class="grade">
-    <button class="b b-l" data-ir="caixa"><span>💰</span>CAIXA</button>
-    <a class="b b-l" href="loja.html" id="btnLoja"><span>🛒</span>LOJA</a>
-    <button class="b b-l" data-ir="a_servicos"><span>📝</span>SERVIÇOS E PREÇOS</button>
-    <a class="b b-l" href="loja.html#produtos" id="btnProdutos"><span>📦</span>PRODUTOS</a>
-    <button class="b b-l" data-ir="postar"><span>📣</span>POSTAR NO SITE</button>
-    <button class="b b-l" data-ir="ajustes"><span>⚙️</span>AJUSTES</button>
+  <div class="faixa" id="faixaComece" hidden>👋 Bem-vindo! Comece em <b>Ajustes</b>: coloque a logo, as cores, o WhatsApp e os serviços.</div>
+  <div class="resumo" id="resumo">
+    <div class="rs"><small>Hoje</small><b id="rsHoje">–</b><span id="rsHojeTxt">agendados</span></div>
+    <div class="rs"><small>Próximo</small><b id="rsProx">–</b><span id="rsProxTxt">&nbsp;</span></div>
+    <div class="rs"><small>Caixa hoje</small><b id="rsCaixa">–</b><span>entrou</span></div>
   </div>
-  <div style="height:12px"></div>
-  <button class="b b-ama" id="mandarSite">📤 Mandar o site para o cliente</button>
-  <a class="b b-l" id="verSite" target="_blank" rel="noopener">🌐 Ver meu site</a>
-  <button class="b b-l" id="instPainel" hidden>📲 Instalar o painel no celular</button>
-  <button class="b b-verm" id="sairApp">⏻ SAIR DO APP</button>
+  <button class="b b-d gg" data-ir="agendar">📅 Novo agendamento</button>
+  <div class="ttl-l"><b>Próximos de hoje</b><a href="#" data-ir="agendados">Ver agenda ›</a></div>
+  <div class="prox" id="proximos"></div>
+  <div class="ttl-l"><b>Atalhos</b></div>
+  <div class="grade">
+    <button class="b b-l" data-ir="agendados"><span>📋</span><b>Agendados</b><small>Ver o dia e dar baixa</small></button>
+    <button class="b b-l" data-ir="caixa"><span>💰</span><b>Caixa</b><small>Entradas e saídas</small></button>
+    <a class="b b-l" href="loja.html" id="btnLoja"><span>🛒</span><b>Loja</b><small>Vender e fiado</small></a>
+    <a class="b b-l" href="loja.html#produtos" id="btnProdutos"><span>📦</span><b>Produtos</b><small>Estoque e preços</small></a>
+    <button class="b b-l" data-ir="a_servicos"><span>📝</span><b>Serviços</b><small>Nomes e preços</small></button>
+    <button class="b b-l" data-ir="postar"><span>📢</span><b>Postar no site</b><small>Avisos, fotos e vídeos</small></button>
+  </div>
+  <div class="ttl-l"><b>Meu site</b></div>
+  <div class="grupo">
+    <button class="b b-l" id="mandarSite">📤 Mandar o site para um cliente</button>
+    <a class="b b-l" id="verSite" target="_blank" rel="noopener">🌐 Ver meu site</a>
+    <button class="b b-l" id="instPainel" hidden>📲 Instalar o painel no celular</button>
+    <button class="b b-l" data-ir="ajustes">⚙️ Ajustes</button>
+    <button class="b b-l sair" id="sairApp">⏻ Sair do app</button>
+  </div>
   <div class="msg" id="iMsg"></div>
   <div class="cred"><img src="../fcosta.jpg" alt=""><span>FCOSTA Sistemas &amp; Apps · Versão <span id="ver"></span></span></div>
 </section>
@@ -112,7 +122,7 @@
     <input id="gServLivre" hidden style="margin-top:8px" placeholder="Escreva o serviço">
     <label for="gValor">Valor (R$)</label><input id="gValor" inputmode="decimal">
     <div class="msg" id="gMsg"></div>
-    <button class="b b-d gg" type="submit" id="gSalvar">✅ SALVAR NA AGENDA</button>
+    <button class="b b-d gg" type="submit" id="gSalvar">✅ Salvar na agenda</button>
   </form>
   <div id="gDepois" hidden>
     <button class="b b-zap gg" id="gZap">💬 Mandar confirmação no WhatsApp</button>
@@ -143,7 +153,7 @@
   <label for="sDesc">O que foi</label><input id="sDesc" placeholder="ex.: conta de luz">
   <label for="sValor">Valor (R$)</label><input id="sValor" inputmode="decimal">
   <div class="msg" id="sMsg"></div>
-  <button class="b b-verm" id="sSalvar">➖ LANÇAR SAÍDA</button>
+  <button class="b b-verm" id="sSalvar">➖ Lançar saída</button>
   <h2>Entradas</h2><div id="cxEnt"></div>
   <h2>Saídas</h2><div id="cxSai"></div>
 </section>
@@ -153,22 +163,22 @@
   <button class="voltar" data-voltar>◀ Voltar</button>
   <h1>Postar no site</h1>
   <p class="dica">O que você postar aparece no site na hora.</p>
-  <button class="b b-d gg" data-ir="avisos">📢 AVISOS</button>
-  <button class="b b-d gg" data-ir="fotos">📷 FOTOS</button>
-  <button class="b b-d gg" data-ir="videos">🎬 VÍDEOS</button>
+  <button class="b b-d gg" data-ir="avisos">📢 Avisos</button>
+  <button class="b b-d gg" data-ir="fotos">📷 Fotos</button>
+  <button class="b b-d gg" data-ir="videos">🎬 Vídeos</button>
 </section>
 <section data-tela id="avisos" hidden>
   <button class="voltar" data-voltar>◀ Voltar</button>
   <h1>Avisos (Novidades)</h1>
   <label for="avTxt">Escreva o aviso</label><textarea id="avTxt" placeholder="ex.: Sábado abriremos às 7h!"></textarea>
   <div class="msg" id="avMsg"></div>
-  <button class="b b-d" id="avPostar">📢 POSTAR AVISO</button>
+  <button class="b b-d" id="avPostar">📢 Postar aviso</button>
   <h2>Avisos no site</h2><div id="avLista"></div>
 </section>
 <section data-tela id="fotos" hidden>
   <button class="voltar" data-voltar>◀ Voltar</button>
   <h1>Fotos</h1>
-  <label class="b b-d gg" for="ftArq" style="margin:0 0 12px">📷 ESCOLHER FOTOS</label>
+  <label class="b b-d gg" for="ftArq" style="margin:0 0 12px">📷 Escolher fotos</label>
   <input id="ftArq" type="file" accept="image/*" multiple hidden>
   <div class="msg" id="ftMsg"></div>
   <div class="fotos" id="ftLista"></div>
@@ -179,7 +189,7 @@
   <p class="dica">Cole o link de um vídeo do YouTube (pode ser Shorts).</p>
   <label for="vdLink">Link do vídeo</label><input id="vdLink" inputmode="url" placeholder="https://youtu.be/...">
   <div class="msg" id="vdMsg"></div>
-  <button class="b b-d" id="vdPostar">🎬 POSTAR VÍDEO</button>
+  <button class="b b-d" id="vdPostar">🎬 Postar vídeo</button>
   <div id="vdLista"></div>
 </section>
 
@@ -222,7 +232,7 @@
   <label class="b b-l" for="nCapa" style="margin:0 0 8px">🖼️ Escolher foto de capa</label><input id="nCapa" type="file" accept="image/*" hidden>
   <button class="b b-l" id="nTirarCapa">Tirar a capa</button>
   <div class="msg" id="nMsg"></div>
-  <button class="b b-d" id="nSalvar">💾 SALVAR</button>
+  <button class="b b-d" id="nSalvar">💾 Salvar</button>
 </section>
 
 <section data-tela id="a_cores" hidden>
@@ -236,7 +246,7 @@
   <label for="crFonte">Estilo dos títulos</label>
   <select id="crFonte"><option value="forte">Forte (letras altas, estilo barbearia)</option><option value="elegante">Elegante (letra fina, estilo salão)</option><option value="limpa">Limpa (moderna, estilo clínica)</option></select>
   <div class="msg" id="crMsg"></div>
-  <button class="b b-d" id="crSalvar">💾 SALVAR CORES</button>
+  <button class="b b-d" id="crSalvar">💾 Salvar cores</button>
 </section>
 
 <section data-tela id="a_contato" hidden>
@@ -247,7 +257,7 @@
   <label for="ctInsta">Instagram (opcional)</label><input id="ctInsta" placeholder="@seunegocio">
   <label for="ctAss">Assinatura das mensagens</label><input id="ctAss" placeholder="ex.: Salão da Bia">
   <div class="msg" id="ctMsg"></div>
-  <button class="b b-d" id="ctSalvar">💾 SALVAR</button>
+  <button class="b b-d" id="ctSalvar">💾 Salvar</button>
 </section>
 
 <section data-tela id="a_horario" hidden>
@@ -257,7 +267,7 @@
   <label for="hrInt">Tempo entre um horário e outro</label>
   <select id="hrInt"><option value="15">15 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option><option value="40">40 minutos</option><option value="45">45 minutos</option><option value="60">1 hora</option><option value="90">1 hora e meia</option><option value="120">2 horas</option></select>
   <div class="msg" id="hrMsg"></div>
-  <button class="b b-d" id="hrSalvar">💾 SALVAR HORÁRIO</button>
+  <button class="b b-d" id="hrSalvar">💾 Salvar horário</button>
 </section>
 
 <section data-tela id="a_servicos" hidden>
@@ -270,7 +280,7 @@
   <div id="svLista" style="margin-top:12px"></div>
   <button class="b b-l" id="svAdd">➕ Adicionar serviço</button>
   <div class="msg" id="svMsg"></div>
-  <button class="b b-d" id="svSalvar">💾 SALVAR SERVIÇOS</button>
+  <button class="b b-d" id="svSalvar">💾 Salvar serviços</button>
 </section>
 
 <section data-tela id="a_mensagens" hidden>
@@ -282,7 +292,7 @@
   <label for="mSite">Mensagem que o cliente manda pelo site</label><input id="mSite">
   <label for="mConv">Mensagem para mandar o site (use {link})</label><textarea id="mConv"></textarea>
   <div class="msg" id="mMsg"></div>
-  <button class="b b-d" id="mSalvar">💾 SALVAR MENSAGENS</button>
+  <button class="b b-d" id="mSalvar">💾 Salvar mensagens</button>
   <button class="b b-l" id="mPadrao">Voltar ao texto padrão</button>
 </section>
 
@@ -294,7 +304,7 @@
   <label for="pxNome">Nome de quem recebe</label><input id="pxNome" maxlength="25">
   <label for="pxCidade">Cidade</label><input id="pxCidade" maxlength="15" placeholder="SAO PAULO">
   <div class="msg" id="pxMsg"></div>
-  <button class="b b-d" id="pxSalvar">💾 SALVAR PIX</button>
+  <button class="b b-d" id="pxSalvar">💾 Salvar PIX</button>
 </section>
 
 <section data-tela id="a_plano" hidden>
@@ -303,7 +313,7 @@
   <div class="cartao"><p><b id="plNome"></b></p><p id="plVal" style="margin:0"></p></div>
   <label for="plCod">Tem um código de renovação?</label><input id="plCod" autocapitalize="characters" autocomplete="off" placeholder="ABCD-1234">
   <div class="msg" id="plMsg"></div>
-  <button class="b b-d" id="plRenovar">RENOVAR</button>
+  <button class="b b-d" id="plRenovar">Renovar</button>
   <button class="b b-zap" id="plZap">💬 Falar com a FCOSTA</button>
   <p class="dica">Link do painel: <span id="plLink"></span></p>
 </section>
@@ -314,18 +324,26 @@
   <label for="tsS1">Nova senha</label><input id="tsS1" type="password" autocomplete="new-password">
   <label for="tsS2">Repita a nova senha</label><input id="tsS2" type="password" autocomplete="new-password">
   <div class="msg" id="tsMsg"></div>
-  <button class="b b-d" id="tsSalvar">💾 SALVAR SENHA</button>
+  <button class="b b-d" id="tsSalvar">💾 Salvar senha</button>
 </section>
 
 <div class="carregando" id="carregando">Carregando…</div>
 </main>
 
+<nav class="tabbar" id="tabbar" hidden aria-label="Menu">
+  <button class="tab" data-ir="inicio" data-t="inicio">🏠 Início</button>
+  <button class="tab" data-ir="agendados" data-t="agendados">📋 Agenda</button>
+  <button class="tab mais" data-ir="agendar" data-t="agendar" aria-label="Novo agendamento">➕</button>
+  <button class="tab" data-ir="caixa" data-t="caixa">💰 Caixa</button>
+  <button class="tab" data-ir="ajustes" data-t="ajustes">⚙️ Ajustes</button>
+</nav>
 <div class="modal" id="modal"><div class="cx"><h3 style="margin-top:0">Como instalar</h3><ol id="passos"></ol><button class="b b-d" id="fecharModal">Entendi</button></div></div>
 
 <script src="../ramos.js"></script>
 <script src="../comum.js"></script>
 <script src="base.js"></script>
 <script src="modelos.js"></script>
-<script src="painel.js?v=4"></script>
+<script src="icones.js?v=1"></script>
+<script src="painel.js?v=5"></script>
 </body>
 </html>

@@ -9,20 +9,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Playfair+Display:wght@500;600&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=4">
 </head>
 <body>
 <main>
 
 <section data-tela id="loja" hidden>
   <div class="topo" id="topoLoja"></div>
-  <h1>🛒 Loja</h1>
+  <h1>Loja</h1>
   <div class="kpis" id="ljResumo"></div>
-  <button class="b b-azul gg" data-ir="vender">🛍️ VENDER</button>
-  <button class="b b-azul gg" data-ir="fiado">📝 FIADO</button>
-  <button class="b b-azul gg" data-ir="produtos">📦 PRODUTOS</button>
-  <button class="b b-azul gg" data-ir="caixa">💰 CAIXA DA LOJA</button>
-  <a class="b b-l" id="voltarPainel" href="./">◀ Voltar ao painel</a>
+  <button class="b b-azul gg" data-ir="vender">🛍️ Vender agora</button>
+  <div class="grade">
+    <button class="b b-l" data-ir="fiado"><span>📝</span><b>Fiado</b><small>Quem está devendo</small></button>
+    <button class="b b-l" data-ir="produtos"><span>📦</span><b>Produtos</b><small>Estoque e preços</small></button>
+    <button class="b b-l" data-ir="caixa"><span>💰</span><b>Caixa da loja</b><small>Entradas e saídas</small></button>
+    <a class="b b-l" id="voltarPainel" href="./"><span>🏠</span><b>Painel</b><small>Voltar ao início</small></a>
+  </div>
   <div class="msg" id="ljMsg"></div>
 </section>
 
@@ -36,18 +38,18 @@
     <div class="dia"><button class="b b-l" id="vMenos" type="button">−</button><input id="vQtd" inputmode="numeric" value="1"><button class="b b-l" id="vMais" type="button">+</button></div>
     <label for="vValor">Valor total (R$)</label><input id="vValor" inputmode="decimal">
     <div class="msg" id="vMsg"></div>
-    <button class="b b-verde gg" id="vPago">✅ PAGO (entra no caixa)</button>
-    <button class="b b-lar" id="vFiado">📝 VENDER FIADO</button>
+    <button class="b b-verde gg" id="vPago">✅ Pago (entra no caixa)</button>
+    <button class="b b-lar" id="vFiado">📝 Vender fiado</button>
     <div id="vFiadoCampos" hidden class="cartao">
       <label for="vNome" style="margin-top:0">Nome do cliente</label><input id="vNome" autocomplete="off">
       <label for="vFone">WhatsApp do cliente (opcional)</label><input id="vFone" type="tel" inputmode="tel">
-      <button class="b b-lar" id="vSalvarFiado" style="margin-top:12px">💾 SALVAR NO FIADO</button>
+      <button class="b b-lar" id="vSalvarFiado" style="margin-top:12px">💾 Salvar no fiado</button>
     </div>
   </div>
   <div id="vdDepois" hidden>
     <p class="msg ok" id="vOk"></p>
     <button class="b b-zap" id="vPix">💠 Mandar Pix no Zap</button>
-    <button class="b b-azul gg" id="vOutra">🛍️ VENDER OUTRO</button>
+    <button class="b b-azul gg" id="vOutra">🛍️ Vender outro</button>
   </div>
 </section>
 
@@ -62,14 +64,14 @@
 <section data-tela id="produtos" hidden>
   <button class="voltar" data-voltar>◀ Voltar</button>
   <h1>Produtos</h1>
-  <button class="b b-azul" id="pNovo">➕ NOVO PRODUTO</button>
+  <button class="b b-azul" id="pNovo">➕ Novo produto</button>
   <div id="pForm" class="cartao" hidden>
     <b id="pTit">Novo produto</b>
     <label for="pNome">Nome</label><input id="pNome">
     <div class="grade"><div><label for="pCusto">Custo R$</label><input id="pCusto" inputmode="decimal"></div><div><label for="pPreco">Preço de venda R$</label><input id="pPreco" inputmode="decimal"></div></div>
     <label for="pEst">Quantidade em estoque</label><input id="pEst" inputmode="numeric">
     <div class="msg" id="pMsg"></div>
-    <button class="b b-d" id="pSalvar">💾 SALVAR PRODUTO</button>
+    <button class="b b-d" id="pSalvar">💾 Salvar produto</button>
     <button class="b b-l" id="pCancelar">Cancelar</button>
   </div>
   <div id="pLista"></div>
@@ -84,7 +86,7 @@
   <label for="cDesc">O que foi</label><input id="cDesc" placeholder="ex.: troco, conta, compra">
   <label for="cValor">Valor (R$)</label><input id="cValor" inputmode="decimal">
   <div class="msg" id="cMsg"></div>
-  <div class="grade"><button class="b b-verde" id="cEntrada">➕ ENTRADA</button><button class="b b-verm" id="cSaida">➖ SAÍDA</button></div>
+  <div class="grade"><button class="b b-verde" id="cEntrada">➕ Entrada</button><button class="b b-verm" id="cSaida">➖ Saída</button></div>
   <h2>Movimento do mês</h2><div id="cLista"></div>
 </section>
 
@@ -93,6 +95,7 @@
 <script src="../ramos.js"></script>
 <script src="../comum.js"></script>
 <script src="base.js"></script>
+<script src="icones.js?v=1"></script>
 <script src="loja.js"></script>
 </body>
 </html>

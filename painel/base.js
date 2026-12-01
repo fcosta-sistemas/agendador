@@ -51,5 +51,6 @@ async function adm(fn, args){
 /* topo com logo e nome */
 function desenharTopo(el, sub){
   const c = CFG || {}, nome = c.nome || (INFO && INFO.nome) || "";
-  el.innerHTML = `${c.logo ? `<img src="${c.logo}" alt="">` : ""}<div class="t"><b>${esc(nome)}</b><small>${esc(sub || "")}</small></div>`;
+  const ini = nome.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("").toUpperCase();
+  el.innerHTML = `${c.logo ? `<img src="${c.logo}" alt="">` : ini ? `<span class="av">${esc(ini)}</span>` : ""}<div class="t"><b>${esc(nome)}</b><small>${esc(sub || "")}</small></div>`;
 }

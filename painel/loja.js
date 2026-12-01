@@ -87,7 +87,7 @@ TELAS.fiado = async () => {
     <div class="kpis tres" style="margin:10px 0 0"><div class="kpi"><small>Valor</small><b>${brl(f.valor)}</b></div>
       <div class="kpi"><small>Já pagou</small><b class="entra">${brl(f.abatido)}</b></div><div class="kpi"><small>Falta</small><b class="sai">${brl(falta)}</b></div></div>
     ${f.pagamentos.length ? `<p class="dica" style="margin-top:8px">Pagamentos: ${f.pagamentos.map(p => `${fmtCurta(p.data)} ${brl(p.valor)}`).join(" · ")}</p>` : ""}
-    <div class="acoes"><button class="b p b-verde" data-ac="tudo">✅ PAGOU TUDO</button><button class="b p b-d" data-ac="parte">💵 PAGOU UMA PARTE</button></div>
+    <div class="acoes"><button class="b p b-verde" data-ac="tudo">✅ Pagou tudo</button><button class="b p b-d" data-ac="parte">💵 Pagou uma parte</button></div>
     <div class="parte" hidden style="margin-top:10px"><input inputmode="decimal" placeholder="Quanto pagou? R$"><button class="b p b-d" data-ac="abater" style="margin-top:8px;width:100%">Confirmar pagamento</button></div>
     <div class="acoes"><button class="b p b-zap" data-ac="cobrar">📲 Cobrar no Zap (Pix)</button><button class="b p b-l" data-ac="excluir">🗑️ Excluir</button></div></div>`; }).join("")
     : `<p class="dica">Ninguém devendo. 🎉</p>`;
