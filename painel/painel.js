@@ -120,6 +120,8 @@ TELAS.inicio = () => {
 document.addEventListener("click", e => { const b = e.target.closest("[data-ir]"); if(b){ e.preventDefault(); ir(b.dataset.ir); } });
 $("mandarSite").onclick = () => abrirZap("", preencher(cfgMsg("msg_convite"), {link: linkSite(), assinatura: assinatura()}));
 $("instPainel").onclick = () => instalarApp(p => { $("passos").innerHTML = p.map(x => `<li>${x}</li>`).join(""); $("modal").classList.add("on"); });
+$("ajInstalar").onclick = () => $("instPainel").onclick();
+$("ajFcosta").onclick = () => abrirZap(FS.zapFcosta, `Olá, Sérgio! Preciso de ajuda com o meu painel (${CFG.nome || SLUG} - ${SLUG}).`);
 $("fecharModal").onclick = () => $("modal").classList.remove("on");
 $("sairApp").onclick = () => {
   window.onpopstate = null; window.close();
@@ -333,6 +335,9 @@ TELAS.a_nome = () => {
   logoNova = undefined; capaNova = undefined; msg("nMsg", ""); verCapa(CFG.capa);
   $("nNome").value = CFG.nome || ""; $("nCurto").value = CFG.nome_curto || ""; $("nSlogan").value = CFG.slogan || "";
   $("nBotao").value = CFG.botao_texto || ""; $("nSobre").value = CFG.sobre || ""; verLogo(CFG.logo);
+  $("nRamo").innerHTML = `<option value="">Escolha...</option>` + Object.entries(RAMOS).map(([k, r]) => `<option value="${k}">${r.nome}</option>`).join("");
+  $("nRamo").value = CFG.ramo || ""; $("nRegistro").value = CFG.registro || "";
+  const r = ramoDe(CFG); $("nSlogan").placeholder = (r && r.slogan) || "ex.: Seu estilo, nossa arte"; $("nBotao").placeholder = (r && r.botao) || "Agende seu horário";
 };
 function verLogo(src){ $("nLogoVer").src = src || ""; $("nLogoVer").hidden = !src; $("nSemLogo").hidden = !!src; }
 $("nLogo").onchange = async e => { const a = e.target.files[0]; e.target.value = ""; if(!a) return;
@@ -344,10 +349,18 @@ $("nCapa").onchange = async e => { const a = e.target.files[0]; e.target.value =
 $("nTirarCapa").onclick = () => { capaNova = ""; verCapa(""); };
 $("nSalvar").onclick = () => {
   const nome = $("nNome").value.trim(); if(!nome) return msg("nMsg", "Digite o nome do negócio.");
-  const p = {nome, nome_curto: $("nCurto").value.trim() || nome.slice(0, 14), slogan: $("nSlogan").value.trim(), botao_texto: $("nBotao").value.trim(), sobre: $("nSobre").value.trim()};
+  const p = {nome, nome_curto: $("nCurto").value.trim() || nome.slice(0, 14), slogan: $("nSlogan").value.trim(), botao_texto: $("nBotao").value.trim(), sobre: $("nSobre").value.trim(),
+    ramo: $("nRamo").value, registro: $("nRegistro").value.trim()};
+  /* ramo novo: coloca as cores, o estilo de letra e a lista de serviços do ramo (tudo continua editável) */
+  const r = RAMOS[p.ramo], novoRamo = r && p.ramo !== (CFG.ramo || "");
+  if(novoRamo){
+    Object.assign(p, {cores: Object.assign({}, r.cores), fonte: r.fonte});
+    if(!(CFG.servicos || []).length && r.servicos.length){ p.servicos = listaRamo(r); if(r.semPreco) p.esconder_precos = true; }
+  }
   if(logoNova !== undefined) p.logo = logoNova;
   if(capaNova !== undefined) p.capa = capaNova;
-  salvarCfg(p, "nMsg").then(ok => { if(ok){ logoNova = undefined; capaNova = undefined; } });
+  salvarCfg(p, "nMsg").then(ok => { if(ok){ logoNova = undefined; capaNova = undefined; aplicarTema(CFG);
+    if(novoRamo) msg("nMsg", "✅ Salvo! Cores" + (p.servicos ? ", serviços" : "") + " e textos do ramo colocados. Pode mudar em Cores e em Serviços.", true); } });
 };
 
 TELAS.a_cores = () => {
@@ -384,6 +397,7 @@ let servEd = [];
 TELAS.a_servicos = () => {
   servEd = JSON.parse(JSON.stringify(CFG.servicos || [])); msg("svMsg", "");
   $("svModelo").innerHTML = Object.keys(MODELOS).map(k => `<option>${k}</option>`).join("");
+  if(ramoDe(CFG) && MODELOS[ramoDe(CFG).nome]) $("svModelo").value = ramoDe(CFG).nome;
   $("svEsconde").checked = !!CFG.esconder_precos; desenharServ();
 };
 function lerServ(){ $("svLista").querySelectorAll("[data-s]").forEach(r => { const s = servEd[r.dataset.s]; const q = n => r.querySelector(`[name=${n}]`).value;

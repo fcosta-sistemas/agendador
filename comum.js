@@ -87,7 +87,7 @@ function aplicarTema(cfg){
   r.setProperty("--destaque-claro", misturar(c.destaque, "#FFFFFF", .32)); r.setProperty("--destaque-escuro", misturar(c.destaque, "#000000", .28));
   r.setProperty("--destaque-suave", misturar(c.fundo, c.destaque, .14)); r.setProperty("--fundo-2", misturar(c.fundo, c.texto, .04));
   r.setProperty("--claro", claro(c.fundo) ? "1" : "0");
-  document.documentElement.dataset.fonte = (cfg && cfg.fonte) || "forte";
+  document.documentElement.dataset.fonte = (cfg && cfg.fonte) || (typeof ramoDe === "function" && ramoDe(cfg) && ramoDe(cfg).fonte) || "forte";
   document.documentElement.dataset.fundo = claro(c.fundo) ? "claro" : "escuro";
   let m = document.querySelector('meta[name="theme-color"]');
   if(!m){ m = document.createElement("meta"); m.name = "theme-color"; document.head.appendChild(m); }
@@ -261,9 +261,31 @@ if(ehDemo() && !(demoPrazo() > Date.now())){
     fiados: [{id:"f1",data:ont,nome:"Patrícia",fone:"",descricao:"Sérum para sobrancelhas",valor:59,pago:false}],
     movs: [{id:uid(),data:hj,tipo:"venda",descricao:"Pinça profissional",valor:35,produto_id:"p2",qtd:1,fiado_id:null}]
   });
-  let DB; try{ DB = JSON.parse(sessionStorage.getItem("fs-demo2")); }catch(e){}
-  if(!DB) DB = inicial();
-  const grava = () => { try{ sessionStorage.setItem("fs-demo2", JSON.stringify(DB)); }catch(e){} };
+  /* exemplo por ramo: ?n=exemplo&t=...&r=dentista (fica guardado enquanto navega entre site e painel) */
+  const rq = new URLSearchParams(location.search).get("r");
+  if(rq !== null) ls.set("fs-demo-ramo", rq);
+  const ramoEx = typeof RAMOS !== "undefined" && RAMOS[ls.get("fs-demo-ramo")] && ls.get("fs-demo-ramo") !== "outro" ? ls.get("fs-demo-ramo") : "";
+  const CHAVE = "fs-demo2" + (ramoEx ? "-" + ramoEx : "");
+  const NOMES_EX = {barbearia: "Barbearia Dom Corte", sobrancelha: "Atelier Bella Sobrancelhas", salao: "Salão Bella Mulher", unhas: "Esmalteria Bella",
+    estetica: "Espaço Equilíbrio Estética", dentista: "Clínica Sorriso Leste", medico: "Clínica Vida Leste", psicologia: "Espaço Acolher Psicologia",
+    fisio: "Movimento Fisio e Pilates", pet: "Pet Feliz Banho e Tosa", oficina: "Oficina Leste Automotiva", personal: "Treino Certo Personal"};
+  const inicialRamo = () => {
+    const d = inicial(), r = RAMOS[ramoEx], nome = NOMES_EX[ramoEx] || r.nome, sv = listaRamo(r);
+    Object.assign(d.config, {ramo: ramoEx, nome, nome_curto: ({barbearia: "Dom Corte", sobrancelha: "Atelier Bella", salao: "Bella Mulher", unhas: "Esmalteria", estetica: "Equilíbrio", dentista: "Sorriso Leste", medico: "Vida Leste", psicologia: "Acolher", fisio: "Movimento", pet: "Pet Feliz", oficina: "Oficina Leste", personal: "Treino Certo"})[ramoEx] || nome.slice(0, 14), slogan: r.slogan,
+      sobre: r.sobre + "\n\n(Este é um site de exemplo: nome, cores, fotos, serviços e preços mudam pelo painel.)",
+      botao_texto: r.botao, fonte: r.fonte, cores: Object.assign({}, r.cores), capa: r.capa ? fotoU(r.capa, 1600) : "", servicos: sv, esconder_precos: !!r.semPreco,
+      registro: r.registro ? r.registro + "-SP 00000 (exemplo)" : "", assinatura: nome,
+      avisos: [{texto: "Agenda de dezembro aberta. Garanta o seu horário!", data: hj}]});
+    const nomes = ["Ana Paula", "Juliana", "Mariana", "Fernanda", "Carla", "Beatriz"], dias = [ont, ont, hj, hj, hj, amanha], horas = ["10:00", "14:00", "09:30", "11:00", "15:30", "10:00"];
+    d.agenda = sv.length ? nomes.map((n, i) => { const s = sv[i % sv.length]; return {id: uid(), data: dias[i], hora: horas[i], nome: n, fone: "", servico: s.nome, preco: s.preco, valor: i < 3 ? s.preco : null, feito: i < 3}; }) : [];
+    d.midia = [];
+    d.produtos = (r.produtos || []).map(([n, c, p], i) => ({id: "p" + (i + 1), nome: n, custo: c, preco: p, estoque: 6 + i * 3}));
+    d.fiados = []; d.movs = []; d.saidas = [{id: uid(), data: hj, descricao: "Material de consumo", valor: 40}];
+    return d;
+  };
+  let DB; try{ DB = JSON.parse(sessionStorage.getItem(CHAVE)); }catch(e){}
+  if(!DB) DB = ramoEx ? inicialRamo() : inicial();
+  const grava = () => { try{ sessionStorage.setItem(CHAVE, JSON.stringify(DB)); }catch(e){} };
   const erro = c => { const e = new Error(c); e.codigo = c; throw e; };
   const ativos = l => l.filter(x => !x.cancelado);
   const F = {
@@ -334,7 +356,7 @@ if(ehDemo() && !(demoPrazo() > Date.now())){
     const st = document.createElement("style");
     st.textContent = "html{padding-top:34px}.topo:not(main .topo){top:34px}html{background:var(--fundo)}";
     document.head.appendChild(st);
-    f.querySelector("a").onclick = e => { e.preventDefault(); try{ sessionStorage.removeItem("fs-demo2"); }catch(x){} location.reload(); };
+    f.querySelector("a").onclick = e => { e.preventDefault(); try{ sessionStorage.removeItem(CHAVE); }catch(x){} location.reload(); };
     document.body.prepend(f);
   });
 }

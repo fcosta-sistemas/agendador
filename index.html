@@ -18,6 +18,7 @@
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--caixa:uppercase;--peso:900;--esp:.01em}
 :root[data-fonte="elegante"]{--display:"Playfair Display",Georgia,"Times New Roman",serif;--caixa:none;--peso:600;--esp:-.01em}
+:root[data-fonte="limpa"]{--display:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--caixa:none;--peso:800;--esp:-.03em}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--fundo);color:var(--texto);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -105,6 +106,19 @@ section{padding-block:clamp(64px,10vw,104px)}
 .sobre img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:26px;box-shadow:0 40px 70px -40px #000}
 @media (max-width:760px){.sobre{grid-template-columns:1fr}.sobre img{aspect-ratio:4/3}}
 
+/* diferenciais e como agendar */
+.selos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.selo{background:var(--cartao);border:1px solid var(--linha);border-radius:22px;padding:24px}
+.selo svg{width:34px;height:34px;color:var(--destaque);margin-bottom:14px}
+.selo b{display:block;font-size:1.15rem;margin-bottom:4px}
+.selo span{color:var(--suave);font-size:.98rem}
+.passos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));counter-reset:p}
+.passo{border-top:2px solid var(--destaque);padding-top:16px}
+.passo::before{counter-increment:p;content:"0" counter(p);display:block;font-family:var(--mono);font-weight:700;color:var(--destaque);margin-bottom:6px}
+.passo b{display:block;font-size:1.1rem}.passo span{color:var(--suave)}
+.ilustra{color:var(--suave);font-size:.82rem;margin:22px 0 0;text-align:right}
+.registro{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;color:var(--suave)}
+
 /* galeria */
 .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-bottom:16px}
 .gal figure{margin:0;border-radius:18px;overflow:hidden;background:var(--cartao);aspect-ratio:4/5;cursor:zoom-in;border:1px solid var(--linha)}
@@ -162,6 +176,7 @@ footer img{width:36px;height:36px;border-radius:50%}
 <div class="lb" id="lb"><img id="lbImg" alt=""></div>
 <div class="modal" id="modal"><div class="cx"><h3 style="margin-top:0">Como instalar</h3><ol id="passos"></ol><button class="btn btn-d" style="width:100%" id="fechar">Entendi</button></div></div>
 
+<script src="ramos.js"></script>
 <script src="comum.js"></script>
 <script>
 const SLUG = (new URLSearchParams(location.search).get("n") || "").toLowerCase().trim();
@@ -194,6 +209,15 @@ const ICO = {
   zap: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>',
   pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   insta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>',
+  escudo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>',
+  coracao: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>',
+  estrela: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8L12 3Z"/></svg>',
+  regua: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4M13.5 8v3M17 8v4"/></svg>',
+  tesoura: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 20 20M8.2 15.8 20 4"/></svg>',
+  folha: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></svg>',
+  dente: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 3.5c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7 .5 3 1 5.5 2.5 5.5s1.5-4 4-4 2.5 4 4 4 2-2.5 2.5-5.5c.5-2.5 2-4 2-7 0-2.5-1.5-4.5-4-4.5-2 0-3 1-4.5 1s-2.5-1-4.5-1Z"/></svg>',
+  estetoscopio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></svg>',
+  chave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14.5 4a5 5 0 0 0-4.6 7L3.5 17.4V20.5h3.1l6.4-6.4A5 5 0 1 0 14.5 4Z"/><circle cx="16" cy="8" r="1.2"/></svg>',
   relogio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
 };
 function abertoAgora(h){
@@ -202,18 +226,25 @@ function abertoAgora(h){
   return m >= a[0] * 60 + a[1] && m < f[0] * 60 + f[1];
 }
 function montar(d){
-  const c = d.config || {}, nome = c.nome || d.nome;
+  const c = d.config || {}, nome = c.nome || d.nome, R = ramoDe(c);
   aplicarTema(c);
   document.title = nome;
   const zap = foneZap(c.whatsapp);
-  const txtBotao = c.botao_texto || "Agende seu horário";
-  const linkZap = zap ? `https://wa.me/${zap}?text=${encodeURIComponent(c.msg_site || ("Olá! Vim pelo site e quero agendar um horário."))}` : "";
+  const txtBotao = c.botao_texto || (R && R.botao) || "Agende seu horário";
+  const linkZap = zap ? `https://wa.me/${zap}?text=${encodeURIComponent(c.msg_site || (R && R.saude ? "Olá! Vim pelo site e quero agendar uma consulta." : "Olá! Vim pelo site e quero agendar um horário."))}` : "";
   const servs = (c.servicos || []).filter(s => s.ativo !== false && s.nome);
   const cats = [...new Set(servs.map(s => s.cat || ""))];
   const avisos = (c.avisos || []).filter(a => a.texto);
   const fotos = (d.midia || []).filter(m => m.tipo === "foto"), vids = (d.midia || []).filter(m => m.tipo === "video" && idYoutube(m.url));
-  const capa = c.capa || (fotos[0] && fotos[0].url) || "";
-  const fotoSobre = c.foto_sobre || (fotos[1] && fotos[1].url) || "";
+  /* sem fotos próprias: usa as fotos ilustrativas do ramo até o dono postar as dele */
+  const ilustra = !fotos.length && !!(R && R.fotos.length);
+  const galeria = ilustra ? R.fotos.map(id => ({url: fotoU(id), legenda: ""})) : fotos;
+  const capa = c.capa || (fotos[0] && fotos[0].url) || (R && R.capa ? fotoU(R.capa, 1600) : "");
+  const fotoSobre = c.foto_sobre || (galeria[1] && galeria[1].url) || "";
+  const slogan = c.slogan || (R && R.slogan) || "", sobre = c.sobre || (R && R.sobre) || "";
+  const T = {menu: (R && R.menu) || "Serviços", tit: c.titulo_servicos || (R && R.servTitulo) || "Serviços e preços", sub: c.titulo_servicos_sub || (R && R.servSub) || "Nossos serviços",
+    frase: (R && R.servFrase) || "Escolha o serviço e chame no WhatsApp para marcar o seu horário.", gal: (R && R.galTitulo) || "Nossos trabalhos"};
+  const registro = String(c.registro || "").trim();
   const h = c.horario && c.horario.dias, hoje = new Date().getDay();
   const ini = nome.split(/\s+/).slice(0,2).map(p => p[0]).join("").toUpperCase();
   const pal = esc(nome).split(" "), titulo = pal.length > 1 ? pal.slice(0, -1).join(" ") + ` <span>${pal.at(-1)}</span>` : `<span>${pal[0]}</span>`;
@@ -225,35 +256,41 @@ function montar(d){
   $("app").innerHTML = `
   <header class="topo" id="topo"><div class="wrap">
     <a class="marca" href="#inicio">${marca}<b>${esc(c.nome_curto || nome)}</b></a>
-    <ul class="menu">${servs.length ? `<li><a href="#servicos">Serviços</a></li>` : ""}${fotos.length ? `<li><a href="#galeria">Galeria</a></li>` : ""}<li><a href="#contato">Contato</a></li></ul>
+    <ul class="menu">${servs.length ? `<li><a href="#servicos">${esc(T.menu)}</a></li>` : ""}${galeria.length ? `<li><a href="#galeria">Galeria</a></li>` : ""}<li><a href="#contato">Contato</a></li></ul>
     ${botaoZap("sm")}
   </div></header>
   <section class="hero${capa ? "" : " semfoto"}" id="inicio"><div class="bg"${capa ? ` style="background-image:url('${esc(capa)}')"` : ""}></div><div class="wrap sobe">
     ${c.logo && !capa ? `<img class="logo" src="${c.logo}" alt="">` : ""}
-    ${aberto === null ? "" : `<div class="olho">${aberto ? "Aberto agora" : "Fechado agora"}</div>`}
+    ${aberto === null && !(R && R.olho) ? "" : `<div class="olho">${R && R.olho ? esc(R.olho) + (aberto === null ? "" : " · ") : ""}${aberto === null ? "" : aberto ? "Aberto agora" : "Fechado agora"}</div>`}
     <h1>${titulo}</h1>
-    ${c.slogan ? `<p class="slogan">${esc(c.slogan)}</p>` : `<p class="slogan"></p>`}
-    <div class="botoes">${botaoZap("")}${servs.length ? `<a class="btn btn-l" href="#servicos">Ver serviços e preços</a>` : ""}</div>
+    <p class="slogan">${esc(slogan)}</p>
+    <div class="botoes">${botaoZap("")}${servs.length ? `<a class="btn btn-l" href="#servicos">Ver ${esc(T.menu.toLowerCase())}</a>` : ""}</div>
     <div class="meta">
       ${h ? `<span><i class="ponto${aberto ? " on" : ""}"></i>Hoje: ${hHoje && hHoje.aberto ? `${hHoje.abre} às ${hHoje.fecha}` : "fechado"}</span>` : ""}
       ${c.endereco ? `<span>${ICO.pin.replace("<svg", '<svg width="18" height="18"')}${esc(c.endereco)}</span>` : ""}
+      ${registro ? `<span class="registro">${esc(registro)}</span>` : ""}
     </div>
   </div></section>
   ${servs.length > 1 ? `<div class="faixa" aria-hidden="true"><div>${[0,1].map(() => servs.map(s => `<span>${esc(s.nome)}</span><i>✦</i>`).join("")).join("")}</div></div>` : ""}
+  ${R && R.selos.length ? `<section><div class="wrap"><div class="selos">${R.selos.map(([ic, t, d]) => `<div class="selo">${ICO[ic] || ICO.estrela}<b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("")}</div></div></section>` : ""}
   ${avisos.length ? `<section><div class="wrap"><div class="cab"><div><div class="olho">Fique por dentro</div><h2>Novidades</h2></div></div><div class="avisos">
     ${avisos.map(a => `<div class="aviso">${esc(a.texto)}${a.data ? `<small>${esc(fmtCurta(a.data))}</small>` : ""}</div>`).join("")}</div></div></section>` : ""}
-  ${servs.length ? `<section id="servicos"><div class="wrap"><div class="cab"><div><div class="olho">${esc(c.titulo_servicos_sub || "Nossos serviços")}</div><h2>${esc(c.titulo_servicos || "Serviços e preços")}</h2></div>
-      <p>Escolha o serviço e chame no WhatsApp para marcar o seu horário.</p></div>
+  ${servs.length ? `<section id="servicos"><div class="wrap"><div class="cab"><div><div class="olho">${esc(T.sub)}</div><h2>${esc(T.tit)}</h2></div>
+      <p>${esc(T.frase)}</p></div>
     <div class="cardapio">${cats.map(cat => `<div class="grupo">${cat ? `<h3>${esc(cat)}</h3>` : ""}${servs.filter(s => (s.cat || "") === cat).map(s => `
       <div class="serv"><b>${esc(s.nome)}</b>${c.esconder_precos ? "" : `<div class="pr">${Number(s.preco) > 0 ? brl(s.preco) : "Consulte"}</div>`}
         ${s.desc ? `<span>${esc(s.desc)}</span>` : "<span></span>"}${s.min ? `<div class="min">${s.min} min</div>` : ""}</div>`).join("")}</div>`).join("")}</div>
   </div></section>` : ""}
-  ${c.sobre ? `<section><div class="wrap sobre"><div><div class="olho">Quem somos</div><h2 style="margin-bottom:18px">Sobre nós</h2><div class="txt">${esc(c.sobre)}</div>
+  ${sobre ? `<section><div class="wrap sobre"><div><div class="olho">Quem somos</div><h2 style="margin-bottom:18px">Sobre nós</h2><div class="txt">${esc(sobre)}</div>${registro ? `<p class="registro" style="margin-top:14px">${esc(registro)}</p>` : ""}
       <div style="margin-top:24px">${botaoZap("")}</div></div>${fotoSobre ? `<img loading="lazy" src="${esc(fotoSobre)}" alt="">` : ""}</div></section>` : ""}
-  ${fotos.length ? `<section id="galeria"><div class="wrap"><div class="cab"><div><div class="olho">Galeria</div><h2>Nossos trabalhos</h2></div>${insta ? `<a class="btn btn-l sm" href="https://instagram.com/${esc(insta)}" target="_blank" rel="noopener">${ICO.insta}@${esc(insta)}</a>` : ""}</div><div class="gal">
-    ${fotos.map(f => `<figure data-src="${esc(f.url)}"><img loading="lazy" src="${esc(f.url)}" alt="${esc(f.legenda || "")}"></figure>`).join("")}</div></div></section>` : ""}
+  ${galeria.length ? `<section id="galeria"><div class="wrap"><div class="cab"><div><div class="olho">Galeria</div><h2>${esc(T.gal)}</h2></div>${insta ? `<a class="btn btn-l sm" href="https://instagram.com/${esc(insta)}" target="_blank" rel="noopener">${ICO.insta}@${esc(insta)}</a>` : ""}</div><div class="gal">
+    ${galeria.map(f => `<figure data-src="${esc(f.url)}"><img loading="lazy" src="${esc(f.url)}" alt="${esc(f.legenda || "")}"></figure>`).join("")}</div>${ilustra ? `<p class="ilustra">Imagens ilustrativas</p>` : ""}</div></section>` : ""}
   ${vids.length ? `<section><div class="wrap"><div class="cab"><div><div class="olho">Veja na prática</div><h2>Vídeos</h2></div></div><div class="vids">
     ${vids.map(v => `<div class="vframe"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${idYoutube(v.url)}" title="Vídeo" allowfullscreen></iframe></div>`).join("")}</div></div></section>` : ""}
+  ${linkZap && R ? `<section style="padding-top:0"><div class="wrap"><div class="cab"><div><div class="olho">Simples assim</div><h2>Como agendar</h2></div></div><div class="passos">
+    <div class="passo"><b>Escolha</b><span>Veja ${esc(T.menu.toLowerCase())} e o melhor dia para você.</span></div>
+    <div class="passo"><b>Chame no WhatsApp</b><span>Toque no botão verde e mande a mensagem.</span></div>
+    <div class="passo"><b>Pronto</b><span>Você recebe a confirmação com dia e hora.</span></div></div></div></section>` : ""}
   <section id="contato"><div class="wrap"><div class="cab"><div><div class="olho">Venha nos visitar</div><h2>Horário e contato</h2></div></div><div class="info">
     ${h ? `<div class="bloco"><h3>Quando abrimos</h3><div class="horas">
       ${[1,2,3,4,5,6,0].map(i => `<div class="${i === hoje ? "hj" : ""}"><span>${DIAS[i]}${i === hoje ? " (hoje)" : ""}</span><span>${h[i] && h[i].aberto ? `${h[i].abre} – ${h[i].fecha}` : "Fechado"}</span></div>`).join("")}</div></div>` : ""}
@@ -267,7 +304,7 @@ function montar(d){
   <section id="secInst" style="padding-top:0"${jaInstalado() ? " hidden" : ""}><div class="wrap"><div class="inst">
     <div><h2>Tenha nosso app no celular</h2><p>Fica na tela do seu celular. É só tocar para abrir e agendar.</p></div>
     <button class="btn btn-d" id="btnInst">📲 Instalar o app</button></div></div></section>
-  <footer><div class="wrap"><a class="cred" href="./" title="FCOSTA Sites"><img src="fcosta.jpg" alt=""><span>desenvolvido por <b>FCOSTA Sistemas &amp; Apps</b></span></a></div></footer>
+  <footer><div class="wrap">${registro ? `<p class="registro" style="margin:0 0 14px">${esc(nome)} · ${esc(registro)}</p>` : ""}<a class="cred" href="./" title="FCOSTA Sites"><img src="fcosta.jpg" alt=""><span>desenvolvido por <b>FCOSTA Sistemas &amp; Apps</b></span></a></div></footer>
   ${linkZap ? `<div class="fixo" id="fixo">${botaoZap("")}</div>` : ""}`;
 
   const topo = $("topo"), fixo = $("fixo");

@@ -1,0 +1,188 @@
+/* Tipos de negócio (ramos). Cada ramo traz textos, fotos ilustrativas, cores, estilo de letra e lista de serviços.
+   O dono escolhe o ramo no painel (Ajustes > Nome e logo). Tudo continua editável.
+   Fotos: Unsplash (uso gratuito). Aparecem só enquanto o dono não posta as fotos dele. */
+const fotoU = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w || 900}&q=70`;
+
+const RAMOS = {
+  barbearia: {
+    nome: "Barbearia", olho: "Barbearia", fonte: "forte",
+    cores: {fundo: "#15100D", destaque: "#D9A84E", texto: "#F3EADC"},
+    botao: "Agendar meu corte", menu: "Serviços", servTitulo: "Cortes e preços", servSub: "Nossos serviços",
+    servFrase: "Escolha o serviço e chame no WhatsApp para garantir o seu horário.", galTitulo: "Nossos cortes",
+    slogan: "Corte, barba e atendimento caprichado. Hora marcada, sem fila.",
+    sobre: "Barbearia de bairro com cara de casa: cadeira confortável, conversa boa e acabamento no detalhe.\nTrabalhamos com hora marcada para você não perder tempo.",
+    selos: [["relogio", "Hora marcada, sem fila", "Você chega e já é atendido."], ["tesoura", "Acabamento no detalhe", "Navalha, toalha quente e produtos de qualidade."], ["escudo", "Ambiente limpo", "Material higienizado a cada cliente."]],
+    capa: "1773904215697-e6c21fc27ac2",
+    fotos: ["1605497788044-5a32c7078486", "1792523227995-9ac04cf1d94d", "1633681926022-84c23e8cb2d6", "1600948836101-f9ffda59d250", "1595475884562-073c30d45670", "1773904215697-e6c21fc27ac2"],
+    servicos: [["Cabelo","Corte simples","Máquina e tesoura",35,30],["Cabelo","Corte degradê","Low, mid ou high fade",45,45],["Cabelo","Corte infantil","Até 12 anos",30,30],
+      ["Barba","Barba tradicional","Navalha e toalha quente",30,30],["Barba","Aparar barba","Máquina e alinhamento",20,20],["Combos","Corte + barba","O combo completo",70,60],
+      ["Outros","Sobrancelha","Na navalha",15,15],["Outros","Pigmentação","Barba ou cabelo",40,30]],
+    produtos: [["Pomada modeladora",18,39],["Óleo para barba",15,35],["Shampoo para barba",14,32]]
+  },
+  sobrancelha: {
+    nome: "Designer de sobrancelhas e micropigmentação", olho: "Design e micropigmentação", fonte: "elegante",
+    cores: {fundo: "#FBF6F3", destaque: "#B5706B", texto: "#4A3A38"},
+    botao: "Agendar meu horário", menu: "Procedimentos", servTitulo: "Procedimentos e valores", servSub: "Beleza com técnica",
+    servFrase: "Escolha o procedimento e chame no WhatsApp. A avaliação é feita antes de começar.", galTitulo: "Resultados",
+    slogan: "Sobrancelhas e lábios no formato do seu rosto, com efeito natural.",
+    sobre: "Cada rosto é único. Por isso o desenho é feito com medidas, conversa e calma, antes de qualquer procedimento.\nUsamos material descartável, pigmentos de qualidade e cuidamos de você do começo ao retoque.",
+    selos: [["escudo", "Material descartável", "Agulhas e lâminas abertas na sua frente."], ["regua", "Desenho personalizado", "Medidas feitas para o formato do seu rosto."], ["coracao", "Retoque e pós", "Orientação de cuidados e retoque combinado."]],
+    capa: "1785860945533-918a531bcdeb",
+    fotos: ["1674049406179-d7bf2c263e71", "1718720410649-7524fcb0f0a5", "1792679430669-caa0d70a9c52", "1783110782727-b1b79df0c06f", "1564278692313-b2d65996fc93", "1792679430491-328fd662ac0c"],
+    servicos: [["Sobrancelhas","Design de sobrancelhas","Com pinça e linha",40,30],["Sobrancelhas","Design com henna","Preenche falhas por até 15 dias",50,45],
+      ["Sobrancelhas","Brow lamination","Fios alinhados e volumosos",120,60],["Micropigmentação","Fio a fio (microblading)","Efeito natural, dura de 1 a 2 anos",450,120],
+      ["Micropigmentação","Shadow / microshading","Efeito esfumado, ideal para pele oleosa",500,120],["Micropigmentação","Micropigmentação labial","Revitaliza a cor dos lábios",550,150],
+      ["Micropigmentação","Retoque","Até 40 dias após o procedimento",150,60],["Cílios","Lash lifting","Curvatura natural com hidratação",120,60],
+      ["Avaliação","Avaliação","Conversa e teste de desenho",0,30]],
+    produtos: [["Sérum para sobrancelhas",25,59],["Pomada cicatrizante",12,29],["Kit pós-micropigmentação",20,45]]
+  },
+  salao: {
+    nome: "Salão de beleza", olho: "Salão de beleza", fonte: "elegante",
+    cores: {fundo: "#FFF4F8", destaque: "#C2185B", texto: "#3A1D2B"},
+    botao: "Agendar meu horário", menu: "Serviços", servTitulo: "Serviços e preços", servSub: "Cabelo e beleza",
+    servFrase: "Escolha o serviço e chame no WhatsApp para marcar o seu horário.", galTitulo: "Nossos trabalhos",
+    slogan: "Cabelo bonito, atendimento com carinho e hora marcada.",
+    sobre: "Um salão feito para você se sentir em casa.\nProfissionais atualizados, produtos de qualidade e atenção do começo ao fim.",
+    selos: [["estrela", "Profissionais atualizados", "Cortes, cores e tratamentos da estação."], ["relogio", "Hora marcada", "Sem espera e sem correria."], ["coracao", "Produtos de qualidade", "Cuidado com a saúde do seu cabelo."]],
+    capa: "1781450090585-1a511b7066d9",
+    fotos: ["1634449571010-02389ed0f9b0", "1580618672591-eb180b1a973f", "1761839256791-6a93f89fb8b0", "1560869713-7d0a29430803", "1633681926022-84c23e8cb2d6", "1595475884562-073c30d45670"],
+    servicos: [["Cabelo","Corte feminino","Lavagem e finalização",60,60],["Cabelo","Escova","Lisa ou modelada",50,45],["Cabelo","Hidratação","Tratamento completo",60,45],
+      ["Química","Coloração","Retoque de raiz ou completa",90,90],["Química","Mechas / luzes","Inclui tonalização",250,180],["Química","Progressiva","Alisamento",200,150],["Outros","Penteado","Para festas",120,60]],
+    produtos: [["Máscara de hidratação",22,49],["Leave-in",15,35],["Shampoo profissional",20,45]]
+  },
+  unhas: {
+    nome: "Manicure e nail designer", olho: "Unhas", fonte: "elegante",
+    cores: {fundo: "#FFF4F8", destaque: "#D63384", texto: "#3A1D2B"},
+    botao: "Agendar meu horário", menu: "Serviços", servTitulo: "Serviços e preços", servSub: "Unhas impecáveis",
+    servFrase: "Escolha o serviço e chame no WhatsApp para marcar o seu horário.", galTitulo: "Nossos trabalhos",
+    slogan: "Unhas lindas e bem cuidadas, com material esterilizado.",
+    sobre: "Atendimento caprichado e sem pressa.\nAlicates esterilizados, lixas descartáveis e as cores da moda.",
+    selos: [["escudo", "Material esterilizado", "Alicates em autoclave e lixa descartável."], ["estrela", "Cores da moda", "Esmaltes e nail art atualizados."], ["relogio", "Hora marcada", "Sem espera."]],
+    capa: "1632345031435-8727f6897d53",
+    fotos: ["1604654894610-df63bc536371", "1610992015762-45dca7fa3a85", "1607779097040-26e80aa78e66", "1612887390768-fb02affea7a6", "1630843599725-32ead7671867", "1762373349045-c2decd4ec3f3"],
+    servicos: [["Unhas","Mão","Cutilagem e esmalte",30,40],["Unhas","Pé","Cutilagem e esmalte",35,45],["Unhas","Pé e mão","Completo",60,80],
+      ["Unhas","Esmaltação em gel","Dura até 3 semanas",70,60],["Unhas","Alongamento em gel","Fibra ou molde",150,120],["Unhas","Manutenção","Alongamento",90,90],["Outros","Spa dos pés","Esfoliação e hidratação",50,40]],
+    produtos: [["Óleo para cutículas",8,22],["Esmalte em gel",12,29],["Base fortalecedora",10,25]]
+  },
+  estetica: {
+    nome: "Estética e spa", olho: "Estética", fonte: "elegante",
+    cores: {fundo: "#F4F6F1", destaque: "#5F7F68", texto: "#24302A"},
+    botao: "Agendar minha sessão", menu: "Tratamentos", servTitulo: "Tratamentos", servSub: "Cuidado com você",
+    servFrase: "Escolha o tratamento e chame no WhatsApp. Fazemos uma avaliação antes da primeira sessão.", galTitulo: "Nosso espaço",
+    slogan: "Pele cuidada, corpo relaxado. Um momento só seu.",
+    sobre: "Um espaço tranquilo para cuidar da pele e do corpo.\nCada tratamento começa com uma avaliação para indicar o que é melhor para você.",
+    selos: [["folha", "Avaliação antes", "Tratamento indicado para o seu tipo de pele."], ["escudo", "Higiene e segurança", "Material descartável e produtos registrados."], ["coracao", "Ambiente relaxante", "Música, aroma e silêncio."]],
+    capa: "1570172619644-dfd03ed5d881",
+    fotos: ["1643684391140-c5056cfd3436", "1552693673-1bf958298935", "1761718209835-c8586b7dcac0", "1706795033728-9232ef548a16", "1519823551278-64ac92734fb1", "1761718210089-ba3bb5ccb54f"],
+    servicos: [["Rosto","Limpeza de pele","Completa, com extração",120,60],["Rosto","Peeling","Renovação da pele",150,45],["Rosto","Microagulhamento","Manchas e cicatrizes",250,60],
+      ["Corpo","Drenagem linfática","Sessão",100,60],["Corpo","Massagem relaxante","Sessão",110,60],["Corpo","Massagem modeladora","Sessão",110,50],["Avaliação","Avaliação","Primeira conversa",0,30]],
+    produtos: [["Protetor solar facial",35,79],["Hidratante facial",30,69],["Óleo de massagem",18,39]]
+  },
+  dentista: {
+    nome: "Dentista / odontologia", olho: "Odontologia", fonte: "limpa", saude: true, semPreco: true, registro: "CRO",
+    cores: {fundo: "#F6FAFB", destaque: "#0E7C86", texto: "#12303A"},
+    botao: "Agendar consulta", menu: "Tratamentos", servTitulo: "Tratamentos", servSub: "Odontologia",
+    servFrase: "Escolha o tratamento e chame no WhatsApp para marcar a sua avaliação.", galTitulo: "Nosso consultório",
+    slogan: "Cuidado com o seu sorriso, com calma e sem dor.",
+    sobre: "Atendimento odontológico humanizado, com tempo para ouvir você e explicar cada etapa do tratamento.\nConsultório equipado e protocolos rígidos de esterilização.",
+    selos: [["escudo", "Biossegurança", "Material esterilizado e descartável."], ["coracao", "Atendimento humanizado", "Explicamos tudo antes de começar."], ["dente", "Plano de tratamento", "Você sabe cada etapa e o que vai fazer."]],
+    capa: "1629909613654-28e377c37b09",
+    fotos: ["1598256989800-fe5f95da9787", "1606811856475-5e6fcdc6e509", "1643660526741-094639fbe53a", "1657470179447-0f5aa16daa91", "1777331903190-341a3dd0441b", "1643660527098-559f89e45a92"],
+    servicos: [["Prevenção","Avaliação","Consulta e plano de tratamento",0,30],["Prevenção","Limpeza (profilaxia)","Remoção de tártaro e polimento",0,45],
+      ["Estética","Clareamento","Em consultório ou caseiro",0,60],["Estética","Restauração","Em resina, da cor do dente",0,45],
+      ["Tratamentos","Tratamento de canal","Endodontia",0,90],["Tratamentos","Extração","Inclusive siso",0,60],
+      ["Reabilitação","Implante","Avaliação com exame",0,60],["Reabilitação","Prótese","Fixa ou removível",0,60],["Ortodontia","Aparelho","Instalação e manutenção",0,30]],
+    produtos: [["Escova macia",6,15],["Fio dental",5,12],["Creme dental para sensibilidade",9,22]]
+  },
+  medico: {
+    nome: "Médico / clínica", olho: "Clínica", fonte: "limpa", saude: true, registro: "CRM",
+    cores: {fundo: "#F7F9FC", destaque: "#2B6CB0", texto: "#1A2A3A"},
+    botao: "Agendar consulta", menu: "Atendimentos", servTitulo: "Consultas e atendimentos", servSub: "Saúde",
+    servFrase: "Escolha o atendimento e chame no WhatsApp para marcar a sua consulta.", galTitulo: "Nossa clínica",
+    slogan: "Consulta com tempo para ouvir você. Hora marcada, sem espera longa.",
+    sobre: "Atendimento médico próximo e cuidadoso, com tempo para entender a sua história.\nConsultório preparado e retorno combinado para acompanhar o seu tratamento.",
+    selos: [["estetoscopio", "Consulta sem pressa", "Tempo para ouvir e explicar."], ["relogio", "Hora marcada", "Menos espera na recepção."], ["escudo", "Acompanhamento", "Retorno combinado para ver a evolução."]],
+    capa: "1631217868264-e5b90bb7e133",
+    fotos: ["1666214277730-e9c7e755e5a3", "1758691461990-03b49d969495", "1532938911079-1b06ac7ceec7", "1576091160550-2173dba999ef", "1758691462126-2ee47c8bf9e7", "1758691461935-202e2ef6b69f"],
+    servicos: [["Consultas","Consulta","Primeira consulta",250,40],["Consultas","Retorno","Até 30 dias",0,20],["Consultas","Teleconsulta","Por vídeo",200,30],
+      ["Exames e procedimentos","Check-up","Consulta e pedido de exames",300,50],["Exames e procedimentos","Pequenos procedimentos","Curativos, retirada de pontos",150,30]],
+    produtos: []
+  },
+  psicologia: {
+    nome: "Psicologia / terapia", olho: "Psicologia", fonte: "elegante", saude: true, registro: "CRP",
+    cores: {fundo: "#F4F6F1", destaque: "#5F7F68", texto: "#24302A"},
+    botao: "Agendar sessão", menu: "Atendimentos", servTitulo: "Atendimentos", servSub: "Cuidado emocional",
+    servFrase: "Escolha o atendimento e chame no WhatsApp. O sigilo é garantido.", galTitulo: "Nosso espaço",
+    slogan: "Um espaço seguro para falar e ser ouvido.",
+    sobre: "Atendimento psicológico com escuta atenta, acolhimento e sigilo.\nSessões presenciais ou on-line, no seu tempo.",
+    selos: [["escudo", "Sigilo garantido", "O que é dito na sessão fica na sessão."], ["coracao", "Acolhimento", "Sem julgamentos, no seu ritmo."], ["relogio", "Presencial ou on-line", "Do jeito que for melhor para você."]],
+    capa: "1758273240360-76b908e7582a",
+    fotos: ["1758273241078-8eec353836be", "1763982811968-14e8aba3be09", "1758691461935-202e2ef6b69f", "1758273240360-76b908e7582a"],
+    servicos: [["Sessões","Sessão individual","50 minutos",150,50],["Sessões","Sessão on-line","Por vídeo",130,50],["Sessões","Terapia de casal","60 minutos",220,60],["Primeiro contato","Primeira conversa","Para nos conhecermos",0,30]],
+    produtos: []
+  },
+  fisio: {
+    nome: "Fisioterapia / pilates / massagem", olho: "Fisioterapia", fonte: "limpa", saude: true, registro: "CREFITO",
+    cores: {fundo: "#F2FAF5", destaque: "#1E9E5A", texto: "#15301F"},
+    botao: "Agendar sessão", menu: "Tratamentos", servTitulo: "Tratamentos", servSub: "Movimento sem dor",
+    servFrase: "Escolha o tratamento e chame no WhatsApp para marcar a sua avaliação.", galTitulo: "Nosso espaço",
+    slogan: "Menos dor, mais movimento. Tratamento feito para você.",
+    sobre: "Fisioterapia com avaliação completa e plano de tratamento individual.\nAcompanhamos a sua evolução sessão a sessão.",
+    selos: [["regua", "Avaliação completa", "Entendemos a causa antes de tratar."], ["coracao", "Plano individual", "Exercícios pensados para você."], ["relogio", "Hora marcada", "Sessões no horário certo."]],
+    capa: "1645005512968-0c1fe99f0093",
+    fotos: ["1649751361457-01d3a696c7e6", "1706353399656-210cca727a33", "1768507423533-b87b62769758", "1758063800058-473d9071937a", "1519823551278-64ac92734fb1", "1540205895360-4ad4cffb3aa8"],
+    servicos: [["Avaliação","Avaliação","Primeira consulta",120,50],["Fisioterapia","Sessão de fisioterapia","Ortopédica ou postural",100,50],["Pilates","Aula de pilates","Individual",90,50],
+      ["Pilates","Pacote 8 aulas","2 por semana",560,50],["Massagem","Massagem terapêutica","Alívio de dores",110,50],["Massagem","Liberação miofascial","Sessão",110,50]],
+    produtos: []
+  },
+  pet: {
+    nome: "Pet shop / veterinário", olho: "Pet shop", fonte: "forte",
+    cores: {fundo: "#FFF8F0", destaque: "#EA6A12", texto: "#2E1E10"},
+    botao: "Agendar banho e tosa", menu: "Serviços", servTitulo: "Serviços e preços", servSub: "Banho, tosa e cuidado",
+    servFrase: "Escolha o serviço e chame no WhatsApp para marcar o horário do seu pet.", galTitulo: "Nossos clientes de quatro patas",
+    slogan: "Seu pet limpinho, cheiroso e tratado com carinho.",
+    sobre: "Aqui o seu pet é tratado como da família.\nProdutos próprios para cada tipo de pelo e muito carinho em cada banho.",
+    selos: [["coracao", "Carinho de verdade", "Sem pressa e sem estresse."], ["escudo", "Produtos próprios", "Para cada tipo de pelo e pele."], ["relogio", "Hora marcada", "Busca e entrega (consulte)."]],
+    capa: "1772437883387-8076cf660c65",
+    fotos: ["1534361960057-19889db9621e", "1561037404-61cd46aa615b", "1770836037275-38b44e4b101f", "1537151608828-ea2b11777ee8", "1588943211346-0908a1fb0b01", "1560807707-8cc77767d783"],
+    servicos: [["Banho","Banho porte pequeno","Até 10 kg",50,60],["Banho","Banho porte médio","10 a 25 kg",70,75],["Banho","Banho porte grande","Acima de 25 kg",90,90],
+      ["Tosa","Tosa higiênica","Patas, barriga e rosto",40,30],["Tosa","Tosa completa","Com banho",110,120],["Outros","Corte de unhas","",20,15],["Outros","Hidratação dos pelos","",35,20]],
+    produtos: [["Ração premium 1 kg",18,39],["Petisco",6,15],["Shampoo pet",12,29]]
+  },
+  oficina: {
+    nome: "Oficina / serviços", olho: "Oficina", fonte: "forte",
+    cores: {fundo: "#0E0E10", destaque: "#E23B3B", texto: "#F2F2F2"},
+    botao: "Agendar serviço", menu: "Serviços", servTitulo: "Serviços", servSub: "Mecânica de confiança",
+    servFrase: "Escolha o serviço e chame no WhatsApp para marcar. Orçamento antes de começar.", galTitulo: "Nossa oficina",
+    slogan: "Serviço bem feito, orçamento honesto e prazo cumprido.",
+    sobre: "Oficina com mecânicos experientes e peças de qualidade.\nVocê recebe o orçamento antes e só aprova o que precisar.",
+    selos: [["chave", "Orçamento antes", "Você aprova antes de começar."], ["escudo", "Garantia do serviço", "Peças de qualidade e nota."], ["relogio", "Prazo cumprido", "Hora marcada para deixar o carro."]],
+    capa: "1615906655593-ad0386982a0f",
+    fotos: ["1625047509248-ec889cbff17f", "1771340012378-3c86cb649193", "1645445522156-9ac06bc7a767", "1775590766345-c117265f0c1b", "1487754180451-c456f719a1fc", "1486262715619-67b85e0b08d3"],
+    servicos: [["Serviços","Orçamento","Sem compromisso",0,30],["Serviços","Revisão","Completa",150,120],["Serviços","Troca de óleo","Com filtro",120,40],
+      ["Serviços","Alinhamento e balanceamento","",100,60],["Serviços","Freios","Pastilhas e discos",0,90]],
+    produtos: [["Óleo 1 L",25,49],["Filtro de óleo",15,35],["Palheta",20,45]]
+  },
+  personal: {
+    nome: "Personal / aulas", olho: "Treino", fonte: "forte",
+    cores: {fundo: "#0D1726", destaque: "#38BDF8", texto: "#E8F1FA"},
+    botao: "Agendar aula", menu: "Aulas", servTitulo: "Aulas e pacotes", servSub: "Treino com resultado",
+    servFrase: "Escolha a aula e chame no WhatsApp para marcar. A primeira pode ser experimental.", galTitulo: "Treinos",
+    slogan: "Treino feito para você, com acompanhamento de perto.",
+    sobre: "Aulas com acompanhamento individual e plano de treino para o seu objetivo.\nNo seu ritmo, com segurança.",
+    selos: [["regua", "Avaliação física", "Ponto de partida para o seu plano."], ["estrela", "Treino individual", "Feito para o seu objetivo."], ["relogio", "Horário flexível", "Manhã, tarde ou noite."]],
+    capa: "1758875569256-f37c438cac65",
+    fotos: ["1758875569399-99a7d80ace43", "1534258936925-c58bed479fcb", "1571019614242-c5c5dee9f50b", "1648542036561-e1d66a5ae2b1", "1517838277536-f5f99be501cd", "1758875568932-0eefd3e60090"],
+    servicos: [["Aulas","Aula avulsa","1 hora",80,60],["Aulas","Pacote 8 aulas","2 por semana",560,60],["Aulas","Aula experimental","Primeira aula",0,60],["Avaliação","Avaliação física","Medidas e plano de treino",100,45]],
+    produtos: []
+  },
+  outro: {
+    nome: "Outro tipo de negócio", olho: "", fonte: "forte",
+    cores: {fundo: "#15100D", destaque: "#D9A84E", texto: "#F3EADC"},
+    botao: "Agende seu horário", menu: "Serviços", servTitulo: "Serviços e preços", servSub: "Nossos serviços",
+    servFrase: "Escolha o serviço e chame no WhatsApp para marcar o seu horário.", galTitulo: "Nossos trabalhos",
+    slogan: "", sobre: "", selos: [], capa: "", fotos: [], servicos: [], produtos: []
+  }
+};
+const ramoDe = cfg => RAMOS[cfg && cfg.ramo] || null;
+const listaRamo = r => (r && r.servicos || []).map(([cat, nome, desc, preco, min]) => ({cat, nome, desc, preco, min, ativo: true}));

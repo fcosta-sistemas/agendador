@@ -91,6 +91,7 @@ input[type=checkbox]{width:28px;height:28px;vertical-align:middle;accent-color:v
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--caixa:uppercase;--peso:900;--esp:.01em;
   --verde:#3FA46A;--vermelho:#C8493F;--raio:22px}
 :root[data-fonte="elegante"]{--display:"Playfair Display",Georgia,serif;--caixa:none;--peso:600;--esp:-.01em}
+:root[data-fonte="limpa"]{--display:"Manrope",system-ui,sans-serif;--caixa:none;--peso:800;--esp:-.03em}
 html{background:var(--fundo)}
 body{font-family:var(--body);font-size:17px;-webkit-font-smoothing:antialiased;
   background:radial-gradient(120% 60% at 100% 0%,var(--destaque-suave),transparent 55%) no-repeat,var(--fundo);min-height:100vh}

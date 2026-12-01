@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Playfair+Display:wght@500;600&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 <main>
@@ -196,17 +196,23 @@
   <button class="b b-l" data-ir="a_pix">💠 Pix (para cobrar)</button>
   <button class="b b-l" data-ir="a_plano">⭐ Meu plano</button>
   <button class="b b-l" data-ir="a_senha">🔑 Trocar senha</button>
+  <button class="b b-l" id="ajInstalar">📲 Instalar o painel no celular</button>
+  <button class="b b-l" id="ajFcosta">💬 Falar com a FCOSTA</button>
   <button class="b b-l" id="sairPainel">🚪 Sair do painel (desconectar)</button>
 </section>
 
 <section data-tela id="a_nome" hidden>
   <button class="voltar" data-voltar>◀ Voltar</button>
   <h1>Nome e logo</h1>
+  <label for="nRamo">Tipo de negócio</label><select id="nRamo"></select>
+  <p class="dica" id="nRamoDica">Muda os textos, as fotos de exemplo do site e sugere cores e serviços.</p>
   <label for="nNome">Nome do negócio</label><input id="nNome">
   <label for="nCurto">Nome curto (aparece embaixo do ícone)</label><input id="nCurto" maxlength="14">
   <label for="nSlogan">Frase (aparece no topo do site)</label><input id="nSlogan" placeholder="ex.: Seu estilo, nossa arte">
   <label for="nBotao">Texto do botão do WhatsApp</label><input id="nBotao" placeholder="Agende seu horário">
   <label for="nSobre">Sobre nós</label><textarea id="nSobre"></textarea>
+  <label for="nRegistro">Registro profissional (CRO, CRM, CRP...)</label><input id="nRegistro" placeholder="ex.: Dra. Ana Souza · CRO-SP 12345">
+  <p class="dica">Dentistas, médicos e psicólogos: o número do conselho deve aparecer no site.</p>
   <label>Logo</label>
   <div class="cartao" style="text-align:center"><img id="nLogoVer" alt="" style="max-width:160px;max-height:160px;margin:0 auto;display:block"><p class="dica" id="nSemLogo">Sem logo. O ícone usa as letras do nome.</p></div>
   <label class="b b-l" for="nLogo" style="margin:0 0 8px">🖼️ Escolher logo</label><input id="nLogo" type="file" accept="image/*" hidden>
@@ -228,7 +234,7 @@
   <label for="crDest">Cor dos botões e destaques</label><input type="color" id="crDest">
   <label for="crTexto">Cor das letras</label><input type="color" id="crTexto">
   <label for="crFonte">Estilo dos títulos</label>
-  <select id="crFonte"><option value="forte">Forte (letras altas, estilo barbearia)</option><option value="elegante">Elegante (letra fina, estilo salão)</option></select>
+  <select id="crFonte"><option value="forte">Forte (letras altas, estilo barbearia)</option><option value="elegante">Elegante (letra fina, estilo salão)</option><option value="limpa">Limpa (moderna, estilo clínica)</option></select>
   <div class="msg" id="crMsg"></div>
   <button class="b b-d" id="crSalvar">💾 SALVAR CORES</button>
 </section>
@@ -316,9 +322,10 @@
 
 <div class="modal" id="modal"><div class="cx"><h3 style="margin-top:0">Como instalar</h3><ol id="passos"></ol><button class="b b-d" id="fecharModal">Entendi</button></div></div>
 
+<script src="../ramos.js"></script>
 <script src="../comum.js"></script>
 <script src="base.js"></script>
 <script src="modelos.js"></script>
-<script src="painel.js"></script>
+<script src="painel.js?v=4"></script>
 </body>
 </html>

@@ -28,3 +28,6 @@ const HORARIO_PADRAO = {intervalo: 30, dias: {
   0:{aberto:false,abre:"09:00",fecha:"13:00"}, 1:{aberto:true,abre:"09:00",fecha:"19:00"}, 2:{aberto:true,abre:"09:00",fecha:"19:00"},
   3:{aberto:true,abre:"09:00",fecha:"19:00"}, 4:{aberto:true,abre:"09:00",fecha:"19:00"}, 5:{aberto:true,abre:"09:00",fecha:"19:00"},
   6:{aberto:true,abre:"08:00",fecha:"17:00"}}};
+
+/* listas dos ramos (ramos.js) entram também como listas prontas */
+if(typeof RAMOS !== "undefined") Object.values(RAMOS).forEach(r => { if(r.servicos.length && !MODELOS[r.nome]) MODELOS[r.nome] = r.servicos; });
