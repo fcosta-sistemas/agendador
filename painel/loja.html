@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Loja</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+
+<section data-tela id="loja" hidden>
+  <div class="topo" id="topoLoja"></div>
+  <h1>🛒 Loja</h1>
+  <div class="kpis" id="ljResumo"></div>
+  <button class="b b-azul gg" data-ir="vender">🛍️ VENDER</button>
+  <button class="b b-azul gg" data-ir="fiado">📝 FIADO</button>
+  <button class="b b-azul gg" data-ir="produtos">📦 PRODUTOS</button>
+  <button class="b b-azul gg" data-ir="caixa">💰 CAIXA DA LOJA</button>
+  <a class="b b-l" id="voltarPainel" href="./">◀ Voltar ao painel</a>
+  <div class="msg" id="ljMsg"></div>
+</section>
+
+<section data-tela id="vender" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Vender</h1>
+  <div id="vdForm">
+    <label for="vProd">Produto</label><select id="vProd"></select>
+    <input id="vDesc" hidden style="margin-top:8px" placeholder="O que foi vendido">
+    <label for="vQtd">Quantidade</label>
+    <div class="dia"><button class="b b-l" id="vMenos" type="button">−</button><input id="vQtd" inputmode="numeric" value="1"><button class="b b-l" id="vMais" type="button">+</button></div>
+    <label for="vValor">Valor total (R$)</label><input id="vValor" inputmode="decimal">
+    <div class="msg" id="vMsg"></div>
+    <button class="b b-verde gg" id="vPago">✅ PAGO (entra no caixa)</button>
+    <button class="b b-lar" id="vFiado">📝 VENDER FIADO</button>
+    <div id="vFiadoCampos" hidden class="cartao">
+      <label for="vNome" style="margin-top:0">Nome do cliente</label><input id="vNome" autocomplete="off">
+      <label for="vFone">WhatsApp do cliente (opcional)</label><input id="vFone" type="tel" inputmode="tel">
+      <button class="b b-lar" id="vSalvarFiado" style="margin-top:12px">💾 SALVAR NO FIADO</button>
+    </div>
+  </div>
+  <div id="vdDepois" hidden>
+    <p class="msg ok" id="vOk"></p>
+    <button class="b b-zap" id="vPix">💠 Mandar Pix no Zap</button>
+    <button class="b b-azul gg" id="vOutra">🛍️ VENDER OUTRO</button>
+  </div>
+</section>
+
+<section data-tela id="fiado" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Fiado</h1>
+  <div class="faixa" id="fTotal"></div>
+  <div id="fLista"></div>
+  <h2>Pagos neste mês</h2><div id="fPagos"></div>
+</section>
+
+<section data-tela id="produtos" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Produtos</h1>
+  <button class="b b-azul" id="pNovo">➕ NOVO PRODUTO</button>
+  <div id="pForm" class="cartao" hidden>
+    <b id="pTit">Novo produto</b>
+    <label for="pNome">Nome</label><input id="pNome">
+    <div class="grade"><div><label for="pCusto">Custo R$</label><input id="pCusto" inputmode="decimal"></div><div><label for="pPreco">Preço de venda R$</label><input id="pPreco" inputmode="decimal"></div></div>
+    <label for="pEst">Quantidade em estoque</label><input id="pEst" inputmode="numeric">
+    <div class="msg" id="pMsg"></div>
+    <button class="b b-d" id="pSalvar">💾 SALVAR PRODUTO</button>
+    <button class="b b-l" id="pCancelar">Cancelar</button>
+  </div>
+  <div id="pLista"></div>
+</section>
+
+<section data-tela id="caixa" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Caixa da loja</h1>
+  <div class="dia"><button class="b b-l" id="cAnt">◀</button><b id="cTit" style="flex:1;text-align:center;text-transform:capitalize"></b><button class="b b-l" id="cProx">▶</button></div>
+  <div class="kpis" id="cKpis"></div>
+  <h2>Lançar no caixa</h2>
+  <label for="cDesc">O que foi</label><input id="cDesc" placeholder="ex.: troco, conta, compra">
+  <label for="cValor">Valor (R$)</label><input id="cValor" inputmode="decimal">
+  <div class="msg" id="cMsg"></div>
+  <div class="grade"><button class="b b-verde" id="cEntrada">➕ ENTRADA</button><button class="b b-verm" id="cSaida">➖ SAÍDA</button></div>
+  <h2>Movimento do mês</h2><div id="cLista"></div>
+</section>
+
+<div class="carregando" id="carregando">Carregando…</div>
+</main>
+<script src="../comum.js"></script>
+<script src="base.js"></script>
+<script src="loja.js"></script>
+</body>
+</html>

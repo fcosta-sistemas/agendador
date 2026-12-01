@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Painel</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+
+<!-- ============ ENTRAR ============ -->
+<section data-tela id="entrar" hidden>
+  <div class="topo" id="topoEntrar"></div>
+  <h1>Entrar no painel</h1>
+  <form id="fEntrar">
+    <div id="campoSlug"><label for="eSlug">Código do seu negócio</label><input id="eSlug" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="ex.: salao-bia"></div>
+    <label for="eSenha">Senha</label><input id="eSenha" type="password" autocomplete="current-password">
+    <div class="msg" id="eMsg"></div>
+    <button class="b b-d" type="submit">ENTRAR</button>
+  </form>
+  <button class="b b-l" id="irEsqueci">Esqueci a senha</button>
+  <button class="b b-l" id="irAtivar">Primeiro acesso (tenho código de ativação)</button>
+  <div class="cred"><img src="../fcosta.jpg" alt=""><span>FCOSTA Sistemas &amp; Apps</span></div>
+</section>
+
+<!-- ============ ATIVAR ============ -->
+<section data-tela id="ativar" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Primeiro acesso</h1>
+  <p class="dica">Digite o código de ativação que você recebeu e crie a sua senha.</p>
+  <form id="fAtivar">
+    <label for="aCod">Código de ativação</label><input id="aCod" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD-1234">
+    <label for="aS1">Crie uma senha</label><input id="aS1" type="password" autocomplete="new-password">
+    <label for="aS2">Repita a senha</label><input id="aS2" type="password" autocomplete="new-password">
+    <label for="aRec">Palavra secreta (para quando esquecer a senha)</label><input id="aRec" autocomplete="off" placeholder="ex.: nome do seu primeiro cachorro">
+    <label for="aDica">Dica da palavra secreta (opcional)</label><input id="aDica" autocomplete="off">
+    <div class="msg" id="aMsg"></div>
+    <button class="b b-d" type="submit">ATIVAR</button>
+  </form>
+</section>
+
+<!-- ============ ESQUECI ============ -->
+<section data-tela id="esqueci" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Criar senha nova</h1>
+  <p class="dica" id="qDica"></p>
+  <form id="fEsqueci">
+    <label for="qRec">Palavra secreta</label><input id="qRec" autocomplete="off">
+    <label for="qS1">Nova senha</label><input id="qS1" type="password" autocomplete="new-password">
+    <label for="qS2">Repita a nova senha</label><input id="qS2" type="password" autocomplete="new-password">
+    <div class="msg" id="qMsg"></div>
+    <button class="b b-d" type="submit">SALVAR SENHA NOVA</button>
+  </form>
+  <p class="dica">Não lembra a palavra secreta? Fale com a FCOSTA.</p>
+  <button class="b b-zap" id="qZap">💬 Falar com a FCOSTA</button>
+</section>
+
+<!-- ============ PLANO VENCIDO ============ -->
+<section data-tela id="vencido" hidden>
+  <div class="topo" id="topoVencido"></div>
+  <h1>Seu plano venceu</h1>
+  <p id="vTxt"></p>
+  <label for="vCod">Código de renovação</label><input id="vCod" autocapitalize="characters" autocomplete="off" placeholder="ABCD-1234">
+  <div class="msg" id="vMsg"></div>
+  <button class="b b-d" id="vRenovar">RENOVAR</button>
+  <button class="b b-zap" id="vZap">💬 Pedir renovação no WhatsApp</button>
+  <button class="b b-l" id="vSair">Sair</button>
+</section>
+
+<!-- ============ INÍCIO ============ -->
+<section data-tela id="inicio" hidden>
+  <div class="topo" id="topoInicio"></div>
+  <div class="faixa" id="faixaPlano" hidden></div>
+  <div class="faixa" id="faixaComece" hidden>👋 Bem-vindo! Comece em <b>⚙️ AJUSTES</b>: coloque a logo, as cores, o WhatsApp e os serviços.</div>
+  <button class="b b-d gg" data-ir="agendar">📅 AGENDAR</button>
+  <button class="b b-l gg" data-ir="agendados">📋 AGENDADOS</button>
+  <div class="grade">
+    <button class="b b-l" data-ir="caixa"><span>💰</span>CAIXA</button>
+    <a class="b b-azul" href="loja.html" id="btnLoja"><span>🛒</span>LOJA</a>
+    <button class="b b-l" data-ir="postar"><span>📣</span>POSTAR NO SITE</button>
+    <button class="b b-l" data-ir="ajustes"><span>⚙️</span>AJUSTES</button>
+  </div>
+  <div style="height:12px"></div>
+  <button class="b b-ama" id="mandarSite">📤 Mandar o site para o cliente</button>
+  <a class="b b-l" id="verSite" target="_blank" rel="noopener">🌐 Ver meu site</a>
+  <button class="b b-l" id="instPainel" hidden>📲 Instalar o painel no celular</button>
+  <button class="b b-verm" id="sairApp">⏻ SAIR DO APP</button>
+  <div class="msg" id="iMsg"></div>
+  <div class="cred"><img src="../fcosta.jpg" alt=""><span>FCOSTA Sistemas &amp; Apps · Versão <span id="ver"></span></span></div>
+</section>
+
+<!-- ============ AGENDAR ============ -->
+<section data-tela id="agendar" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1 id="agTit">Agendar</h1>
+  <form id="fAgendar">
+    <label for="gNome">Nome do cliente</label><input id="gNome" autocomplete="off">
+    <label for="gFone">WhatsApp do cliente</label><input id="gFone" type="tel" inputmode="tel" placeholder="(11) 90000-0000">
+    <label for="gData">Dia</label><input id="gData" type="date">
+    <label for="gHora">Hora</label><select id="gHora"></select>
+    <input id="gHoraLivre" type="time" hidden style="margin-top:8px">
+    <label for="gServ">Serviço</label><select id="gServ"></select>
+    <input id="gServLivre" hidden style="margin-top:8px" placeholder="Escreva o serviço">
+    <label for="gValor">Valor (R$)</label><input id="gValor" inputmode="decimal">
+    <div class="msg" id="gMsg"></div>
+    <button class="b b-d gg" type="submit" id="gSalvar">✅ SALVAR NA AGENDA</button>
+  </form>
+  <div id="gDepois" hidden>
+    <button class="b b-zap gg" id="gZap">💬 Mandar confirmação no WhatsApp</button>
+    <button class="b b-l" id="gOutro">➕ Agendar outro</button>
+    <button class="b b-l" id="gVer">📋 Ver agendados</button>
+  </div>
+</section>
+
+<!-- ============ AGENDADOS ============ -->
+<section data-tela id="agendados" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Agendados</h1>
+  <div class="dia"><button class="b b-l" id="dAnt">◀</button><input type="date" id="dData"><button class="b b-l" id="dProx">▶</button></div>
+  <p class="dica" id="dTxt"></p>
+  <div id="dLista"></div>
+</section>
+
+<!-- ============ CAIXA ============ -->
+<section data-tela id="caixa" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Caixa</h1>
+  <div class="grade" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:12px">
+    <button class="b p b-l" data-per="dia">Hoje</button><button class="b p b-l" data-per="semana">Semana</button><button class="b p b-l" data-per="mes">Mês</button>
+  </div>
+  <div class="dia" id="cxNav"><button class="b b-l" id="cxAnt">◀</button><b id="cxTit" style="flex:1;text-align:center"></b><button class="b b-l" id="cxProx">▶</button></div>
+  <div class="kpis" id="cxKpis"></div>
+  <h2>Lançar uma saída (despesa)</h2>
+  <label for="sDesc">O que foi</label><input id="sDesc" placeholder="ex.: conta de luz">
+  <label for="sValor">Valor (R$)</label><input id="sValor" inputmode="decimal">
+  <div class="msg" id="sMsg"></div>
+  <button class="b b-verm" id="sSalvar">➖ LANÇAR SAÍDA</button>
+  <h2>Entradas</h2><div id="cxEnt"></div>
+  <h2>Saídas</h2><div id="cxSai"></div>
+</section>
+
+<!-- ============ POSTAR NO SITE ============ -->
+<section data-tela id="postar" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Postar no site</h1>
+  <p class="dica">O que você postar aparece no site na hora.</p>
+  <button class="b b-d gg" data-ir="avisos">📢 AVISOS</button>
+  <button class="b b-d gg" data-ir="fotos">📷 FOTOS</button>
+  <button class="b b-d gg" data-ir="videos">🎬 VÍDEOS</button>
+</section>
+<section data-tela id="avisos" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Avisos (Novidades)</h1>
+  <label for="avTxt">Escreva o aviso</label><textarea id="avTxt" placeholder="ex.: Sábado abriremos às 7h!"></textarea>
+  <div class="msg" id="avMsg"></div>
+  <button class="b b-d" id="avPostar">📢 POSTAR AVISO</button>
+  <h2>Avisos no site</h2><div id="avLista"></div>
+</section>
+<section data-tela id="fotos" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Fotos</h1>
+  <label class="b b-d gg" for="ftArq" style="margin:0 0 12px">📷 ESCOLHER FOTOS</label>
+  <input id="ftArq" type="file" accept="image/*" multiple hidden>
+  <div class="msg" id="ftMsg"></div>
+  <div class="fotos" id="ftLista"></div>
+</section>
+<section data-tela id="videos" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Vídeos</h1>
+  <p class="dica">Cole o link de um vídeo do YouTube (pode ser Shorts).</p>
+  <label for="vdLink">Link do vídeo</label><input id="vdLink" inputmode="url" placeholder="https://youtu.be/...">
+  <div class="msg" id="vdMsg"></div>
+  <button class="b b-d" id="vdPostar">🎬 POSTAR VÍDEO</button>
+  <div id="vdLista"></div>
+</section>
+
+<!-- ============ AJUSTES ============ -->
+<section data-tela id="ajustes" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Ajustes</h1>
+  <button class="b b-l" data-ir="a_nome">🏷️ Nome e logo</button>
+  <button class="b b-l" data-ir="a_cores">🎨 Cores</button>
+  <button class="b b-l" data-ir="a_contato">📞 WhatsApp e endereço</button>
+  <button class="b b-l" data-ir="a_horario">🕘 Horário de funcionamento</button>
+  <button class="b b-l" data-ir="a_servicos">📝 Serviços e preços</button>
+  <button class="b b-l" data-ir="a_mensagens">💬 Mensagens do WhatsApp</button>
+  <button class="b b-l" data-ir="a_pix">💠 Pix (para cobrar)</button>
+  <button class="b b-l" data-ir="a_plano">⭐ Meu plano</button>
+  <button class="b b-l" data-ir="a_senha">🔑 Trocar senha</button>
+  <button class="b b-l" id="sairPainel">🚪 Sair do painel (desconectar)</button>
+</section>
+
+<section data-tela id="a_nome" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Nome e logo</h1>
+  <label for="nNome">Nome do negócio</label><input id="nNome">
+  <label for="nCurto">Nome curto (aparece embaixo do ícone)</label><input id="nCurto" maxlength="14">
+  <label for="nSlogan">Frase (aparece no topo do site)</label><input id="nSlogan" placeholder="ex.: Seu estilo, nossa arte">
+  <label for="nBotao">Texto do botão do WhatsApp</label><input id="nBotao" placeholder="Agende seu horário">
+  <label for="nSobre">Sobre nós</label><textarea id="nSobre"></textarea>
+  <label>Logo</label>
+  <div class="cartao" style="text-align:center"><img id="nLogoVer" alt="" style="max-width:160px;max-height:160px;margin:0 auto;display:block"><p class="dica" id="nSemLogo">Sem logo. O ícone usa as letras do nome.</p></div>
+  <label class="b b-l" for="nLogo" style="margin:0 0 8px">🖼️ Escolher logo</label><input id="nLogo" type="file" accept="image/*" hidden>
+  <button class="b b-l" id="nTirarLogo">Tirar a logo</button>
+  <div class="msg" id="nMsg"></div>
+  <button class="b b-d" id="nSalvar">💾 SALVAR</button>
+</section>
+
+<section data-tela id="a_cores" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Cores</h1>
+  <p class="dica">Toque numa combinação pronta ou escolha cada cor.</p>
+  <div class="paletas" id="crPaletas"></div>
+  <label for="crFundo">Cor de fundo</label><input type="color" id="crFundo">
+  <label for="crDest">Cor dos botões e destaques</label><input type="color" id="crDest">
+  <label for="crTexto">Cor das letras</label><input type="color" id="crTexto">
+  <div class="msg" id="crMsg"></div>
+  <button class="b b-d" id="crSalvar">💾 SALVAR CORES</button>
+</section>
+
+<section data-tela id="a_contato" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>WhatsApp e endereço</h1>
+  <label for="ctZap">WhatsApp do negócio</label><input id="ctZap" type="tel" inputmode="tel" placeholder="(11) 90000-0000">
+  <label for="ctEnd">Endereço completo</label><textarea id="ctEnd" style="min-height:80px" placeholder="Rua, número, bairro, cidade"></textarea>
+  <label for="ctInsta">Instagram (opcional)</label><input id="ctInsta" placeholder="@seunegocio">
+  <label for="ctAss">Assinatura das mensagens</label><input id="ctAss" placeholder="ex.: Salão da Bia">
+  <div class="msg" id="ctMsg"></div>
+  <button class="b b-d" id="ctSalvar">💾 SALVAR</button>
+</section>
+
+<section data-tela id="a_horario" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Horário</h1>
+  <div class="dias-h" id="hrDias"></div>
+  <label for="hrInt">Tempo entre um horário e outro</label>
+  <select id="hrInt"><option value="15">15 minutos</option><option value="20">20 minutos</option><option value="30">30 minutos</option><option value="40">40 minutos</option><option value="45">45 minutos</option><option value="60">1 hora</option><option value="90">1 hora e meia</option><option value="120">2 horas</option></select>
+  <div class="msg" id="hrMsg"></div>
+  <button class="b b-d" id="hrSalvar">💾 SALVAR HORÁRIO</button>
+</section>
+
+<section data-tela id="a_servicos" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Serviços e preços</h1>
+  <label for="svModelo">Usar uma lista pronta</label>
+  <select id="svModelo"></select>
+  <button class="b b-l" id="svUsar" style="margin-top:8px">Usar esta lista</button>
+  <label><input type="checkbox" id="svEsconde"> Não mostrar os preços no site</label>
+  <div id="svLista" style="margin-top:12px"></div>
+  <button class="b b-l" id="svAdd">➕ Adicionar serviço</button>
+  <div class="msg" id="svMsg"></div>
+  <button class="b b-d" id="svSalvar">💾 SALVAR SERVIÇOS</button>
+</section>
+
+<section data-tela id="a_mensagens" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Mensagens do WhatsApp</h1>
+  <p class="dica">Palavras entre chaves são trocadas sozinhas: {nome} {dia} {hora} {servico} {valor} {endereco} {assinatura}</p>
+  <label for="mConf">Confirmação (quando agenda)</label><textarea id="mConf"></textarea>
+  <label for="mLemb">Lembrete do horário</label><textarea id="mLemb"></textarea>
+  <label for="mSite">Mensagem que o cliente manda pelo site</label><input id="mSite">
+  <label for="mConv">Mensagem para mandar o site (use {link})</label><textarea id="mConv"></textarea>
+  <div class="msg" id="mMsg"></div>
+  <button class="b b-d" id="mSalvar">💾 SALVAR MENSAGENS</button>
+  <button class="b b-l" id="mPadrao">Voltar ao texto padrão</button>
+</section>
+
+<section data-tela id="a_pix" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Pix</h1>
+  <p class="dica">Usado na Loja para cobrar o cliente pelo WhatsApp (Pix copia e cola).</p>
+  <label for="pxChave">Chave Pix</label><input id="pxChave" autocomplete="off" placeholder="CPF, CNPJ, celular, e-mail ou chave aleatória">
+  <label for="pxNome">Nome de quem recebe</label><input id="pxNome" maxlength="25">
+  <label for="pxCidade">Cidade</label><input id="pxCidade" maxlength="15" placeholder="SAO PAULO">
+  <div class="msg" id="pxMsg"></div>
+  <button class="b b-d" id="pxSalvar">💾 SALVAR PIX</button>
+</section>
+
+<section data-tela id="a_plano" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Meu plano</h1>
+  <div class="cartao"><p><b id="plNome"></b></p><p id="plVal" style="margin:0"></p></div>
+  <label for="plCod">Tem um código de renovação?</label><input id="plCod" autocapitalize="characters" autocomplete="off" placeholder="ABCD-1234">
+  <div class="msg" id="plMsg"></div>
+  <button class="b b-d" id="plRenovar">RENOVAR</button>
+  <button class="b b-zap" id="plZap">💬 Falar com a FCOSTA</button>
+  <p class="dica">Link do painel: <span id="plLink"></span></p>
+</section>
+
+<section data-tela id="a_senha" hidden>
+  <button class="voltar" data-voltar>◀ Voltar</button>
+  <h1>Trocar senha</h1>
+  <label for="tsS1">Nova senha</label><input id="tsS1" type="password" autocomplete="new-password">
+  <label for="tsS2">Repita a nova senha</label><input id="tsS2" type="password" autocomplete="new-password">
+  <div class="msg" id="tsMsg"></div>
+  <button class="b b-d" id="tsSalvar">💾 SALVAR SENHA</button>
+</section>
+
+<div class="carregando" id="carregando">Carregando…</div>
+</main>
+
+<div class="modal" id="modal"><div class="cx"><h3 style="margin-top:0">Como instalar</h3><ol id="passos"></ol><button class="b b-d" id="fecharModal">Entendi</button></div></div>
+
+<script src="../comum.js"></script>
+<script src="base.js"></script>
+<script src="modelos.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>
