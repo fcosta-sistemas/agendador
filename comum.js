@@ -215,6 +215,7 @@ function demoPrazo(){
 }
 if(ehDemo() && !(demoPrazo() > Date.now())){
   ls.set(tokKey(DEMO_SLUG), null);
+  try{ Object.keys(localStorage).filter(k => k.startsWith("fs-demo2")).forEach(k => localStorage.removeItem(k)); }catch(e){}
   rpc = async () => { const e = new Error("exemplo"); e.codigo = "exemplo"; throw e; };
   document.addEventListener("DOMContentLoaded", () => {
     const f = document.createElement("div");
@@ -283,9 +284,9 @@ if(ehDemo() && !(demoPrazo() > Date.now())){
     d.fiados = []; d.movs = []; d.saidas = [{id: uid(), data: hj, descricao: "Material de consumo", valor: 40}];
     return d;
   };
-  let DB; try{ DB = JSON.parse(sessionStorage.getItem(CHAVE)); }catch(e){}
+  let DB; try{ DB = JSON.parse(localStorage.getItem(CHAVE)); }catch(e){}
   if(!DB) DB = ramoEx ? inicialRamo() : inicial();
-  const grava = () => { try{ sessionStorage.setItem(CHAVE, JSON.stringify(DB)); }catch(e){} };
+  const grava = () => { try{ localStorage.setItem(CHAVE, JSON.stringify(DB)); }catch(e){} };
   const erro = c => { const e = new Error(c); e.codigo = c; throw e; };
   const ativos = l => l.filter(x => !x.cancelado);
   const F = {
@@ -356,7 +357,7 @@ if(ehDemo() && !(demoPrazo() > Date.now())){
     const st = document.createElement("style");
     st.textContent = "html{padding-top:34px}.topo:not(main .topo){top:34px}html{background:var(--fundo)}";
     document.head.appendChild(st);
-    f.querySelector("a").onclick = e => { e.preventDefault(); try{ sessionStorage.removeItem(CHAVE); }catch(x){} location.reload(); };
+    f.querySelector("a").onclick = e => { e.preventDefault(); try{ localStorage.removeItem(CHAVE); }catch(x){} location.reload(); };
     document.body.prepend(f);
   });
 }
