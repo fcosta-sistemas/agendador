@@ -42,7 +42,7 @@ No gerador, o **Link de exemplo** tem a opção do tipo de negócio, para o clie
 | Painel do cliente | https://fcosta-sistemas.github.io/agendador/painel/?n=CODIGO |
 | Instalador do banco | https://fcosta-sistemas.github.io/agendador/instalar.html |
 | Arquivos no GitHub | https://github.com/fcosta-sistemas/agendador |
-| Exemplo para mostrar (R-17) | https://serfico21-arch.github.io/Pessoal/r17/ |
+| Exemplo para mostrar (R-17) | https://serfico21-arch.github.io/central_fcosta/r17/ |
 
 Troque `CODIGO` pelo código curto do cliente.
 
@@ -139,7 +139,7 @@ Instalação junto com o cliente: grátis no plano de 1 ano e no Vitalício.
 
 **Mensagem pronta para o Zap:**
 
-> Olá! Aqui é o Sérgio, da FCOSTA Sistemas. Tenho um sistema para o seu negócio: site próprio, agenda de horários, caixa e app no celular. O cliente vê seus serviços e agenda pelo WhatsApp. Você pode testar 7 dias grátis, sem compromisso. Veja um exemplo: https://serfico21-arch.github.io/Pessoal/r17/ Posso instalar para você?
+> Olá! Aqui é o Sérgio, da FCOSTA Sistemas. Tenho um sistema para o seu negócio: site próprio, agenda de horários, caixa e app no celular. O cliente vê seus serviços e agenda pelo WhatsApp. Você pode testar 7 dias grátis, sem compromisso. Veja um exemplo: https://serfico21-arch.github.io/central_fcosta/r17/ Posso instalar para você?
 
 **Mensagem para o fim do teste:**
 
